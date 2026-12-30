@@ -1049,10 +1049,8 @@
     <div class="panel dark-panel">
       <span class="badge-top gold">LV.300 클리어!</span>
       <div class="ending-title">TO BE CONTINUED...</div>
-      <div class="ending-trio-wrap">
-        <canvas id="endOtterCanvas" width="64" height="64"></canvas>
-        <canvas id="endRabbitCanvas" width="64" height="64"></canvas>
-        <canvas id="endMoleCanvas" width="64" height="64"></canvas>
+      <div class="ending-teaser-wrap" style="background:linear-gradient(180deg,#090d1a 0%,#141b33 65%,#2a1228 100%);border:2px solid rgba(253,224,71,0.65);border-radius:16px;padding:6px;display:flex;justify-content:center;align-items:center;">
+        <canvas id="endingTeaserCanvas" width="280" height="148" style="width:100%;max-width:320px;height:auto;border-radius:12px;image-rendering:pixelated;display:block;"></canvas>
       </div>
       <p class="panel-sub">모험은 아직 끝나지 않았다.<br>깊은 밤, 도시의 네온사인 아래 골목에 남겨진<br><b>작은 발자국과 날카로운 그림자…</b><br>진주 씨앗의 다음 행방을 쫓는<br><b>어둠 속의 추격자</b>가 움직이기 시작한다.</p>
 
@@ -1173,9 +1171,8 @@
       const rev2RabbitCtx = document.getElementById('rev2RabbitCanvas').getContext('2d');
       const rev2GemCtx = document.getElementById('rev2GemCanvas').getContext('2d');
       const rev2MoleCtx = document.getElementById('rev2MoleCanvas').getContext('2d');
-      const endOtterCtx = document.getElementById('endOtterCanvas').getContext('2d');
-      const endRabbitCtx = document.getElementById('endRabbitCanvas').getContext('2d');
-      const endMoleCtx = document.getElementById('endMoleCanvas').getContext('2d');
+      const endingTeaserCanvas = document.getElementById('endingTeaserCanvas');
+      const endingTeaserCtx = endingTeaserCanvas.getContext('2d');
 
       let audioCtx = null;
       let isMuted = false;
@@ -1810,14 +1807,15 @@
         }
         moleSafePathCol = nextSafeCol;
 
-        const maxBlocked = Math.min(6, 2 + Math.floor(diff * 4));
-        const clusterCount = diff < 0.25 ? 1 : (diff < 0.6 ? 2 : 3);
-        const maxChunkWidth = diff < 0.2 ? 1 : (diff < 0.55 ? 2 : 3);
+        // 도달 구역(LV.200~300) 암석 밀도 완화: 지나친 막힘과 연속 군집 방지
+        const maxBlocked = Math.min(3, 1 + Math.floor(diff * 2.2));
+        const clusterCount = diff < 0.45 ? 1 : 2;
+        const maxChunkWidth = diff < 0.65 ? 1 : 2;
 
         let blockedCount = 0;
-        if (prevRow && diff >= 0.25 && Math.random() < (0.28 + diff * 0.42)) {
-          for (let c = 0; c < MOLE_COLS && blockedCount < maxBlocked - 1; c++) {
-            if (!protectedCols.has(c) && prevRow[c] === 'bedrock' && Math.random() < 0.55) {
+        if (prevRow && diff >= 0.4 && Math.random() < (0.12 + diff * 0.2)) {
+          for (let c = 0; c < MOLE_COLS && blockedCount < Math.max(1, maxBlocked - 1); c++) {
+            if (!protectedCols.has(c) && prevRow[c] === 'bedrock' && Math.random() < 0.25) {
               row[c] = 'bedrock';
               blockedCount++;
             }
@@ -2148,17 +2146,13 @@
       }
 
       function generateScoreCardCanvas(mode) {
-        const cw = 1080;
-        const ch = 1350;
+        const cw = 720;
+        const ch = 960;
         const card = document.createElement('canvas');
         card.width = cw;
         card.height = ch;
         const c = card.getContext('2d');
         c.imageSmoothingEnabled = false;
-        const lw = 720;
-        const lh = 900;
-        c.save();
-        c.scale(1.5, 1.5);
 
         const isVictory = mode === 'ending';
         const isTrans1 = mode === 'transition';
@@ -2331,9 +2325,8 @@
         c.textAlign = 'center';
         c.fillStyle = 'rgba(255, 255, 255, 0.85)';
         c.font = '800 20px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-        c.fillText('수달과 친구들 · 기록 인증 카드', lw / 2, 830);
+        c.fillText('수달과 친구들 · 기록 인증 카드', cw / 2, 888);
 
-        c.restore();
         return card;
       }
 
@@ -2738,7 +2731,7 @@
         moleHazardSpawnTimer--;
         if (moleHazardSpawnTimer <= 0) {
           spawnFallingMud();
-          moleHazardSpawnTimer = Math.max(46, Math.floor(96 - diff * 36));
+          moleHazardSpawnTimer = Math.max(68, Math.floor(118 - diff * 34));
         }
 
         const pCx = player.x + MOLE_TILE / 2;
@@ -3273,17 +3266,77 @@
           rev2MoleCtx.clearRect(0, 0, 72, 76);
           drawPixelSprite(rev2MoleCtx, moleSpr, MOLE_PAL, 18, 16 + bob, 3, false);
         } else if (state === 'ending') {
-          endOtterCtx.imageSmoothingEnabled = false;
-          endOtterCtx.clearRect(0, 0, 64, 64);
-          drawPixelSprite(endOtterCtx, OTTER_HAPPY, OTTER_PAL, 14, 12 - Math.abs(bob), 3, false);
+          const tc = endingTeaserCtx;
+          const tw = 280, th = 148;
+          tc.imageSmoothingEnabled = false;
+          const sky = tc.createLinearGradient(0, 0, 0, th);
+          sky.addColorStop(0, '#070b18');
+          sky.addColorStop(0.62, '#171a36');
+          sky.addColorStop(1, '#261428');
+          tc.fillStyle = sky;
+          tc.fillRect(0, 0, tw, th);
 
-          endRabbitCtx.imageSmoothingEnabled = false;
-          endRabbitCtx.clearRect(0, 0, 64, 64);
-          drawPixelSprite(endRabbitCtx, BUNNY_HAPPY, BUNNY_PAL, 14, 10 - Math.abs(bob), 3, false);
+          // 좌우 네온사인 블록 (픽셀 느낌)
+          tc.fillStyle = '#ff2a85';
+          tc.fillRect(14, 18, 46, 16);
+          tc.fillStyle = '#38bdf8';
+          tc.fillRect(220, 22, 46, 16);
+          tc.fillStyle = '#facc15';
+          tc.fillRect(24, 42, 26, 8);
+          tc.fillStyle = '#c084fc';
+          tc.fillRect(228, 46, 30, 8);
 
-          endMoleCtx.imageSmoothingEnabled = false;
-          endMoleCtx.clearRect(0, 0, 64, 64);
-          drawPixelSprite(endMoleCtx, moleSpr, MOLE_PAL, 14, 14 - Math.abs(bob), 3, false);
+          // 골목 바닥 및 젖은 반사
+          tc.fillStyle = '#0d1324';
+          tc.fillRect(0, 112, tw, 36);
+          tc.fillStyle = 'rgba(255, 42, 133, 0.22)';
+          tc.fillRect(18, 122, 54, 6);
+          tc.fillStyle = 'rgba(56, 189, 248, 0.22)';
+          tc.fillRect(206, 126, 56, 6);
+
+          // 작은 발자국 + 진주 씨앗 글린트
+          const fpPulse = 0.65 + 0.35 * Math.sin(frameCount * 0.12);
+          tc.fillStyle = `rgba(253, 224, 71, ${fpPulse.toFixed(2)})`;
+          [[76, 128], [90, 122], [104, 129], [118, 123]].forEach(([fx, fy]) => {
+            tc.fillRect(fx, fy, 6, 4);
+          });
+          tc.fillStyle = '#fde047';
+          tc.fillRect(194, 124, 8, 6);
+          tc.fillStyle = '#fef9c3';
+          tc.fillRect(196, 122, 4, 2);
+
+          // 로브(후드)를 입은 생쥐 실루엣 (정체 숨김 + 빛나는 두 눈)
+          const robeBob = Math.round(Math.sin(frameCount * 0.08) * 1.5);
+          const rx = 114, ry = 42 + robeBob;
+          const ROBE_PAL = {
+            '.': null,
+            'O': '#05070e',
+            'D': '#111827',
+            'M': '#1f2937',
+            'L': '#374151',
+            'E': '#fde047'
+          };
+          const ROBE_MOUSE = [
+            '.......OOOOOO.......',
+            '.....OODDDDDDOO.....',
+            '....ODDDDDDDDDO....',
+            '...ODDDMMMMMMMDDO...',
+            '...ODDMOOOOOOMDDO...',
+            '..ODDMOOEOOEOOMDDO..',
+            '..ODDMOOOOOOOMDDO..',
+            '..ODDDMMMMMMMDDDO..',
+            '.ODDDDDLLLLLDDDDDO.',
+            '.ODDDLLLLLLLLLDDDO.',
+            'ODDDDLLLLLLLLLLDDDDO',
+            'ODDDDLLLLLLLLLLLDDDO',
+            'ODDDDLL.LLLL.LLLDDDO',
+            '.OOOOO..OOOO..OOOOO.'
+          ];
+          drawPixelSprite(tc, ROBE_MOUSE, ROBE_PAL, rx, ry, 4, false);
+          // 꼬리 실루엣 살짝
+          tc.fillStyle = '#05070e';
+          tc.fillRect(rx + 68, ry + 44, 16, 4);
+          tc.fillRect(rx + 82, ry + 40, 10, 4);
         }
       }
 
