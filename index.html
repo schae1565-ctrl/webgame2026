@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>수달과 친구들 (LV.1~200)</title>
+  <title>수달과 친구들 (LV.1~300)</title>
+  <script data-goatcounter="https://schae1565.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
   <style>
     /* =========================
        기본 리셋 & 안전 폰트
@@ -27,7 +29,6 @@
       font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
     }
 
-    /* 엄격한 세로 Flex 컬럼 */
     #app {
       width: 100%;
       max-width: 480px;
@@ -42,7 +43,7 @@
     }
 
     /* =========================
-       상단 HUD 바 (z-index: 20)
+       상단 HUD 바
        ========================= */
     .hud-bar {
       flex-shrink: 0;
@@ -87,6 +88,12 @@
       border-color: #36190d;
     }
 
+    .char-pill.mole {
+      background: #fde047;
+      color: #1e293b;
+      border-color: #0f172a;
+    }
+
     .status-pill {
       font-size: 11px;
       font-weight: 800;
@@ -101,6 +108,7 @@
     .status-pill.buoy { background: #0284c7; color: #e0f2fe; }
     .status-pill.dive { background: #0d9488; color: #ccfbf1; }
     .status-pill.dj { background: #ea580c; color: #ffedd5; }
+    .status-pill.dig { background: #ca8a04; color: #fef9c3; }
     .status-pill.invinc { background: #eab308; color: #422006; }
     .status-pill.hidden { display: none; }
 
@@ -162,9 +170,8 @@
       max-width: 52%;
     }
 
-    .zone-label.rabbit {
-      color: #fdba74;
-    }
+    .zone-label.rabbit { color: #fdba74; }
+    .zone-label.mole { color: #fde047; }
 
     .level-bar {
       flex: 1;
@@ -186,8 +193,12 @@
       background: linear-gradient(90deg, #fb923c, #fde047);
     }
 
+    .level-bar-fill.mole {
+      background: linear-gradient(90deg, #64748b, #facc15);
+    }
+
     /* =========================
-       게임 스테이지 & 캔버스
+       캔버스 스테이지
        ========================= */
     .canvas-stage {
       flex: 1;
@@ -212,7 +223,6 @@
       z-index: 1;
     }
 
-    /* 레벨업 / 구역 진입 토스트 */
     .toast {
       position: absolute;
       top: 12px;
@@ -249,7 +259,7 @@
     }
 
     /* =========================
-       반투명 모바일 터치 오버레이 (캔버스 위 절대 고정)
+       반투명 모바일 터치 오버레이
        ========================= */
     .touch-overlay {
       position: absolute;
@@ -314,7 +324,7 @@
     }
 
     .touch-btn.action-btn {
-      min-width: 88px;
+      min-width: 90px;
       height: 66px;
       padding: 0 14px;
       border-radius: 18px;
@@ -346,6 +356,18 @@
       border-color: #ffffff;
     }
 
+    .touch-btn.action-btn.mole-mode {
+      background: rgba(202, 138, 4, 0.62);
+      border-color: rgba(254, 240, 138, 0.9);
+    }
+
+    .touch-btn.action-btn.mole-mode:active,
+    .touch-btn.action-btn.mole-mode.active {
+      transform: scale(0.92);
+      background: rgba(202, 138, 4, 0.92);
+      border-color: #ffffff;
+    }
+
     @keyframes btnPulse {
       0%, 100% {
         transform: scale(1);
@@ -362,7 +384,7 @@
     }
 
     /* =========================
-       오버레이 모달 (z-index: 999)
+       오버레이 모달
        ========================= */
     .overlay {
       position: fixed;
@@ -394,7 +416,7 @@
       box-shadow: 0 10px 0 rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .panel.dark-panel {
@@ -440,29 +462,30 @@
       color: #cbd5e1;
     }
 
-    .duo-grid {
+    .trio-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
     .duo-card {
       border: 2.5px solid #3d281c;
       border-radius: 14px;
-      padding: 10px 6px;
+      padding: 8px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       text-align: center;
     }
 
     .duo-card.otter { background: #e0f2fe; }
     .duo-card.rabbit { background: #ffedd5; }
+    .duo-card.mole { background: #f1f5f9; }
 
     .preview-box {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border: 2px solid #3d281c;
       border-radius: 12px;
       display: flex;
@@ -472,10 +495,11 @@
     }
 
     .preview-box.rabbit { background: #7dd3fc; }
+    .preview-box.mole { background: radial-gradient(circle, #dc2626 0%, #7f1d1d 55%, #450a0a 100%); }
 
     .preview-box canvas {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       image-rendering: pixelated;
     }
 
@@ -505,7 +529,6 @@
       display: none;
     }
 
-    /* 버튼 */
     .btn-primary, .btn-secondary {
       width: 100%;
       font-family: inherit;
@@ -527,6 +550,11 @@
     .btn-primary.orange {
       background: linear-gradient(180deg, #fdba74 0%, #f97316 100%);
       color: #361505;
+    }
+
+    .btn-primary.amber {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      color: #1e293b;
     }
 
     .btn-primary:active {
@@ -574,7 +602,7 @@
     .rev-card.before {
       background: linear-gradient(180deg, #0c4a6e 0%, #082f49 100%);
       border: 2.5px solid #38bdf8;
-      opacity: 0.85;
+      opacity: 0.88;
       color: #e0f2fe;
     }
 
@@ -583,6 +611,20 @@
       border: 3px solid #fde047;
       box-shadow: 0 0 18px rgba(253, 224, 71, 0.55);
       color: #2d1e15;
+    }
+
+    .rev-card.before-rabbit {
+      background: linear-gradient(180deg, #1e1b4b 0%, #431407 100%);
+      border: 2.5px solid #fb923c;
+      opacity: 0.9;
+      color: #ffedd5;
+    }
+
+    .rev-card.after-mole {
+      background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 55%, #450a0a 100%);
+      border: 3px solid #fde047;
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.55);
+      color: #f8fafc;
     }
 
     .rev-card canvas {
@@ -611,6 +653,7 @@
 
     .rev-pill.blue { background: #0284c7; color: #fff; }
     .rev-pill.orange { background: #ea580c; color: #fff; border-color: #fef08a; }
+    .rev-pill.amber { background: #ca8a04; color: #fef9c3; border-color: #fef08a; }
 
     .rev-center {
       display: flex;
@@ -643,8 +686,7 @@
       color: #fde047;
     }
 
-    /* 엔딩 화면 */
-    .tbc-title {
+    .ending-title {
       text-align: center;
       font-size: 24px;
       font-weight: 900;
@@ -653,21 +695,20 @@
       text-shadow: 0 0 16px rgba(250, 204, 21, 0.7), 2px 2px 0 #92400e;
     }
 
-    .mystery-wrap {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(253, 224, 71, 0.25) 0%, rgba(15, 23, 42, 0.92) 72%);
-      border: 2.5px dashed #facc15;
+    .ending-trio-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(253, 224, 71, 0.55);
+      border-radius: 16px;
+      padding: 10px;
     }
 
-    .mystery-wrap canvas {
-      width: 90px;
-      height: 90px;
+    .ending-trio-wrap canvas {
+      width: 64px;
+      height: 64px;
       image-rendering: pixelated;
     }
 
@@ -695,7 +736,7 @@
     .stat-label { font-size: 11px; font-weight: 700; opacity: 0.85; }
     .stat-value { font-size: 17px; font-weight: 900; margin-top: 2px; }
 
-    /* 점수 자랑하기 버튼 & 공유 미리보기 모달 (z-index: 1100) */
+    /* 점수 자랑하기 버튼 & 공유 모달 */
     .btn-share {
       width: 100%;
       padding: 11px 12px;
@@ -740,7 +781,6 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      transition: box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     @keyframes frameHighlightPulse {
@@ -787,7 +827,6 @@
       display: none;
     }
 
-    /* 모달 내부 전용 플로팅 토스트 (z-index: 1200) */
     .share-toast {
       position: fixed;
       top: 24px;
@@ -820,8 +859,6 @@
       filter: brightness(0.95);
     }
   </style>
-  <script data-goatcounter="https://schae1565.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
   <div id="app">
@@ -841,7 +878,7 @@
       </div>
 
       <div class="hud-stats">
-        <span>LV.<strong id="levelText">1</strong>/200</span>
+        <span>LV.<strong id="levelText">1</strong>/300</span>
         <span>점수 <strong id="scoreText">0</strong></span>
         <span>최고 LV.<strong id="bestLvText">1</strong></span>
         <span id="heartsText">❤️❤️❤️</span>
@@ -855,7 +892,7 @@
       </div>
     </header>
 
-    <!-- 중앙 캔버스 스테이지 -->
+    <!-- 중앙 캔버스 -->
     <main class="canvas-stage">
       <canvas id="gameCanvas" width="400" height="620"></canvas>
 
@@ -871,7 +908,7 @@
           <button class="touch-btn dir-btn" id="btnRight" type="button" aria-label="오른쪽">▶</button>
         </div>
         <div class="touch-action-wrap">
-          <button class="touch-btn action-btn otter-mode" id="btnAction" type="button" aria-label="잠수 또는 점프">잠수 ↓</button>
+          <button class="touch-btn action-btn otter-mode" id="btnAction" type="button" aria-label="잠수/점프/땅파기">잠수 ↓</button>
         </div>
       </div>
     </main>
@@ -880,46 +917,56 @@
   <!-- 1. 시작 / 타이틀 오버레이 -->
   <div class="overlay" id="startOverlay">
     <div class="panel">
-      <span class="badge-top">심해 → 우주 릴레이!</span>
+      <span class="badge-top">심해 → 우주 → 지구 핵 릴레이!</span>
       <h1 class="panel-title">수달과 친구들</h1>
-      <p class="panel-sub">심해에서 우주까지! LV.1~200 릴레이 어드벤처</p>
+      <p class="panel-sub">LV.1~300 3단 릴레이 픽셀 어드벤처</p>
 
-      <div class="duo-grid">
+      <div class="trio-grid">
         <div class="duo-card otter">
           <div class="preview-box">
             <canvas id="startOtterCanvas" width="56" height="56"></canvas>
           </div>
-          <div style="font-weight:900; font-size:14px;">조개 수달</div>
-          <div style="font-size:11px; color:#0369a1; font-weight:800;">CH.1 · LV.1~100<br>잠수 ↓ 심해 탐험</div>
+          <div style="font-weight:900; font-size:12px;">조개 수달</div>
+          <div style="font-size:10px; color:#0369a1; font-weight:800;">LV.1~100<br>잠수 ↓</div>
         </div>
 
         <div class="duo-card rabbit">
           <div class="preview-box rabbit">
             <canvas id="startRabbitCanvas" width="56" height="56"></canvas>
           </div>
-          <div style="font-weight:900; font-size:14px;">당근 토끼</div>
-          <div style="font-size:11px; color:#c2410c; font-weight:800;">CH.2 · LV.100~200<br>점프 ↑ 우주 도약</div>
+          <div style="font-weight:900; font-size:12px;">당근 토끼</div>
+          <div style="font-size:10px; color:#c2410c; font-weight:800;">LV.100~200<br>점프 ↑</div>
+        </div>
+
+        <div class="duo-card mole">
+          <div class="preview-box mole">
+            <canvas id="startMoleCanvas" width="56" height="56"></canvas>
+          </div>
+          <div style="font-weight:900; font-size:12px;">황금 두더지</div>
+          <div style="font-size:10px; color:#334155; font-weight:800;">LV.200~300<br>땅파기 ↓</div>
         </div>
       </div>
 
       <div class="rec-bar" id="startRecBar">최고 기록: LV.1 · 0점</div>
 
-      <button class="btn-primary" id="startBtn" type="button">모험 시작!</button>
+      <button class="btn-primary" id="startBtn" type="button">모험 시작! (LV.1)</button>
       <button class="btn-secondary hidden" id="continueBtn" type="button">LV.100 이어하기 (당근 토끼)</button>
+      <button class="btn-secondary hidden" id="continueMoleBtn" type="button">LV.200 이어하기 (황금 두더지)</button>
       <button class="btn-secondary" id="toggleGuideBtn" type="button">조작법 요약 보기 ▾</button>
 
       <div class="guide-inline hidden" id="inlineGuideBox">
         <b>• 조개 수달 (LV.1~100)</b>: 가만히 두면 부력으로 위로 떠요. <b>↓ / S / Space</b> 또는 <b>잠수 ↓</b> 버튼으로 급잠수하세요!<br>
-        <b>• 당근 토끼 (LV.100~200)</b>: <b>↑ / W / Space</b> 또는 <b>점프 ↑</b> 버튼을 길게 눌러 멀리 뛰고, 공중에서 한 번 더 눌러 <b>2단 점프</b>하세요!
+        <b>• 당근 토끼 (LV.100~200)</b>: <b>↑ / W / Space</b> 또는 <b>점프 ↑</b> 버튼을 길게 눌러 멀리 뛰고, 공중에서 한 번 더 눌러 <b>2단 점프</b>하세요!<br>
+        <b>• 황금 두더지 (LV.200~300)</b>: <b>← / → / ↓</b>로 꽉 막힌 지층을 부수며 황금 원석을 캐세요! 떨어지는 <b>굳은 진흙</b>과 <b>돌덩이 사이 함정</b>을 피하세요!
       </div>
     </div>
   </div>
 
-  <!-- 2. LV.100 조작 반전 전환 오버레이 -->
+  <!-- 2-1. LV.100 조작 반전 전환 (수달 → 토끼) -->
   <div class="overlay hidden" id="transitionOverlay">
     <div class="panel dark-panel">
-      <span class="badge-top gold">조작 반전!</span>
-      <p class="panel-sub">조개 수달이 심해 끝에서 <b>황금 진주 씨앗</b>을 올렸어요!<br>이제 당근 토끼가 우주 저 위까지 뛰어오릅니다.</p>
+      <span class="badge-top gold">CH.2 해금! 조작 반전!</span>
+      <p class="panel-sub">조개 수달이 심해 끝에서 <b>황금 진주 씨앗</b>을 올렸어요!<br>이제 <b>당근 토끼</b>가 우주 저 위까지 뛰어오릅니다.</p>
 
       <div class="reversal-row">
         <div class="rev-card before">
@@ -948,7 +995,40 @@
     </div>
   </div>
 
-  <!-- 3. 일시정지 오버레이 -->
+  <!-- 2-2. LV.200 조작 반전 전환 (토끼 → 두더지) -->
+  <div class="overlay hidden" id="transitionMoleOverlay">
+    <div class="panel dark-panel">
+      <span class="badge-top gold">CH.3 해금! 지구 핵으로!</span>
+      <p class="panel-sub">우주 끝에서 떨어진 <b>황금 진주 씨앗</b>이 땅속으로 박혔어요!<br>이제 <b>황금 두더지</b>가 꽉 막힌 지층을 부수며 지구 핵까지 내려갑니다.</p>
+
+      <div class="reversal-row">
+        <div class="rev-card before-rabbit">
+          <canvas id="rev2RabbitCanvas" width="72" height="76"></canvas>
+          <div class="rev-name">당근 토끼</div>
+          <div class="rev-lv">LV.100~200</div>
+          <div class="rev-pill orange">점프 ↑</div>
+        </div>
+
+        <div class="rev-center">
+          <canvas id="rev2GemCanvas" width="28" height="28"></canvas>
+          <div class="rev-arrow-mid">→</div>
+        </div>
+
+        <div class="rev-card after-mole">
+          <canvas id="rev2MoleCanvas" width="72" height="76"></canvas>
+          <div class="rev-name">황금 두더지</div>
+          <div class="rev-lv">LV.200~300</div>
+          <div class="rev-pill amber">땅파기 ↓</div>
+        </div>
+      </div>
+
+      <div class="rev-bottom-banner">이제 아래로 ↓ 지층 파쇄 굴착!</div>
+      <button class="btn-primary amber" id="startMoleBtn" type="button">황금 두더지 출발! (LV.200)</button>
+      <button class="btn-share" id="trans2ShareBtn" type="button">📸 CH.2 돌파 기록 자랑하기</button>
+    </div>
+  </div>
+
+  <!-- 3. 일시정지 -->
   <div class="overlay hidden" id="pauseOverlay">
     <div class="panel">
       <h2 class="panel-title">일시정지</h2>
@@ -961,7 +1041,7 @@
     </div>
   </div>
 
-  <!-- 4. 게임 오버 오버레이 -->
+  <!-- 4. 게임 오버 -->
   <div class="overlay hidden" id="gameOverOverlay">
     <div class="panel">
       <span class="badge-top">게임 오버</span>
@@ -984,20 +1064,22 @@
     </div>
   </div>
 
-  <!-- 5. LV.200 엔딩 (TO BE CONTINUED...) -->
+  <!-- 5. LV.300 최종 클리어 엔딩 -->
   <div class="overlay hidden" id="endingOverlay">
     <div class="panel dark-panel">
-      <span class="badge-top gold">LV.200 클리어!</span>
-      <div class="tbc-title">TO BE CONTINUED...</div>
-      <div class="mystery-wrap">
-        <canvas id="mysteryMoleCanvas" width="90" height="90"></canvas>
+      <span class="badge-top gold">LV.300 클리어!</span>
+      <div class="ending-title">TO BE CONTINUED...</div>
+      <div class="ending-trio-wrap">
+        <canvas id="endOtterCanvas" width="64" height="64"></canvas>
+        <canvas id="endRabbitCanvas" width="64" height="64"></canvas>
+        <canvas id="endMoleCanvas" width="64" height="64"></canvas>
       </div>
-      <p class="panel-sub">우주 끝까지 닿은 진주 씨앗!<br>다음에는 <b>안전모를 쓴 비밀 친구</b>가 땅속으로 모험을 이어갑니다.<br>다음 업데이트를 기대해 주세요!</p>
+      <p class="panel-sub">사건은 아직 끝나지 않았다.<br>깊은 밤, 네온사인 아래 골목에 남겨진<br><b>작은 발자국과 날카로운 그림자…</b><br>진주 씨앗의 다음 행방을 쫓는<br><b>어둠 속의 추격자</b>가 움직이기 시작한다.</p>
 
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-label">클리어 보너스</div>
-          <div class="stat-value" style="color:#fde047;">+2,000</div>
+          <div class="stat-value" style="color:#fde047;">+3,000</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">최종 점수</div>
@@ -1007,13 +1089,13 @@
 
       <div class="btn-row">
         <button class="btn-primary" id="endRestartAllBtn" type="button">처음부터 다시</button>
-        <button class="btn-primary orange" id="endRestartRabbitBtn" type="button">LV.100 다시하기</button>
+        <button class="btn-primary amber" id="endRestartMoleBtn" type="button">LV.200 다시하기</button>
       </div>
-      <button class="btn-share" id="endShareBtn" type="button">📸 LV.200 클리어 점수 자랑하기</button>
+      <button class="btn-share" id="endShareBtn" type="button">📸 LV.300 완주 기록 자랑하기</button>
     </div>
   </div>
 
-  <!-- 6. 점수 자랑하기 이미지 미리보기 모달 (z-index: 1100) -->
+  <!-- 6. 점수 자랑하기 이미지 미리보기 모달 -->
   <div class="overlay share-modal hidden" id="shareModal">
     <div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
     <div class="panel dark-panel share-panel">
@@ -1067,6 +1149,7 @@
       // Overlays
       const startOverlay = document.getElementById('startOverlay');
       const transitionOverlay = document.getElementById('transitionOverlay');
+      const transitionMoleOverlay = document.getElementById('transitionMoleOverlay');
       const pauseOverlay = document.getElementById('pauseOverlay');
       const gameOverOverlay = document.getElementById('gameOverOverlay');
       const endingOverlay = document.getElementById('endingOverlay');
@@ -1075,9 +1158,11 @@
       const startRecBar = document.getElementById('startRecBar');
       const startBtn = document.getElementById('startBtn');
       const continueBtn = document.getElementById('continueBtn');
+      const continueMoleBtn = document.getElementById('continueMoleBtn');
       const toggleGuideBtn = document.getElementById('toggleGuideBtn');
       const inlineGuideBox = document.getElementById('inlineGuideBox');
       const startRabbitBtn = document.getElementById('startRabbitBtn');
+      const startMoleBtn = document.getElementById('startMoleBtn');
       const resumeBtn = document.getElementById('resumeBtn');
       const pauseRetryBtn = document.getElementById('pauseRetryBtn');
       const pauseHomeBtn = document.getElementById('pauseHomeBtn');
@@ -1088,8 +1173,10 @@
       const overHomeBtn = document.getElementById('overHomeBtn');
       const endScoreText = document.getElementById('endScoreText');
       const endRestartAllBtn = document.getElementById('endRestartAllBtn');
-      const endRestartRabbitBtn = document.getElementById('endRestartRabbitBtn');
+      const endRestartMoleBtn = document.getElementById('endRestartMoleBtn');
+
       const transShareBtn = document.getElementById('transShareBtn');
+      const trans2ShareBtn = document.getElementById('trans2ShareBtn');
       const overShareBtn = document.getElementById('overShareBtn');
       const endShareBtn = document.getElementById('endShareBtn');
       const shareModal = document.getElementById('shareModal');
@@ -1103,13 +1190,19 @@
       // Preview Canvases
       const startOtterCtx = document.getElementById('startOtterCanvas').getContext('2d');
       const startRabbitCtx = document.getElementById('startRabbitCanvas').getContext('2d');
+      const startMoleCtx = document.getElementById('startMoleCanvas').getContext('2d');
       const revOtterCtx = document.getElementById('revOtterCanvas').getContext('2d');
       const revPearlCtx = document.getElementById('revPearlCanvas').getContext('2d');
       const revRabbitCtx = document.getElementById('revRabbitCanvas').getContext('2d');
-      const mysteryMoleCtx = document.getElementById('mysteryMoleCanvas').getContext('2d');
+      const rev2RabbitCtx = document.getElementById('rev2RabbitCanvas').getContext('2d');
+      const rev2GemCtx = document.getElementById('rev2GemCanvas').getContext('2d');
+      const rev2MoleCtx = document.getElementById('rev2MoleCanvas').getContext('2d');
+      const endOtterCtx = document.getElementById('endOtterCanvas').getContext('2d');
+      const endRabbitCtx = document.getElementById('endRabbitCanvas').getContext('2d');
+      const endMoleCtx = document.getElementById('endMoleCanvas').getContext('2d');
 
       /* =========================
-         Web Audio API 8-bit 효과음
+         Web Audio API 8-bit 효과음 (수달 물방울 / 토끼 점프 / 두더지 흙·돌)
          ========================= */
       let audioCtx = null;
       let isMuted = false;
@@ -1144,13 +1237,60 @@
         } catch (e) {}
       }
 
+      function playNoise(dur, vol, delay = 0, filterFreq = 900) {
+        if (isMuted || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime + delay;
+          const sampleRate = audioCtx.sampleRate;
+          const frameCount = Math.floor(sampleRate * dur);
+          const buffer = audioCtx.createBuffer(1, frameCount, sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < frameCount; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(filterFreq, now);
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start(now);
+          noise.stop(now + dur);
+        } catch (e) {}
+      }
+
       const SFX = {
         click() { playTone(520, 640, 0.05, 'square', 0.045); },
+        // CH.1 조개 수달 (확정된 8비트 물방울 효과음)
+        diveBurst() {
+          const j = 0.92 + Math.random() * 0.16;
+          playTone(190 * j, 520 * j, 0.14, 'triangle', 0.095, 0);
+          playTone(340 * j, 690 * j, 0.08, 'square', 0.04, 0.035);
+          playTone(260 * j, 600 * j, 0.11, 'triangle', 0.075, 0.08);
+        },
+        swimBubble() {
+          const j = 0.9 + Math.random() * 0.2;
+          playTone(220 * j, 540 * j, 0.09, 'triangle', 0.065, 0);
+          playTone(380 * j, 620 * j, 0.045, 'square', 0.025, 0.025);
+        },
+        shellPickup() {
+          const j = 0.95 + Math.random() * 0.1;
+          playTone(320 * j, 680 * j, 0.08, 'triangle', 0.085, 0);
+          playTone(540 * j, 980 * j, 0.1, 'square', 0.045, 0.045);
+        },
+        bubblePop() { playTone(480, 780, 0.07, 'sine', 0.075); },
+        // CH.2 당근 토끼
         jump() { playTone(260, 540, 0.11, 'square', 0.05); },
         doubleJump() { playTone(380, 760, 0.12, 'triangle', 0.065); },
         spring() { playTone(320, 820, 0.16, 'triangle', 0.075); },
-        bubblePop() { playTone(480, 780, 0.07, 'sine', 0.07); },
-        diveBurst() { playTone(300, 120, 0.11, 'triangle', 0.065); },
         pickup() {
           playTone(587, 587, 0.06, 'square', 0.05, 0);
           playTone(880, 880, 0.1, 'square', 0.05, 0.05);
@@ -1158,6 +1298,34 @@
         boost() {
           [523, 659, 784, 1046].forEach((n, i) => playTone(n, n, 0.08, 'square', 0.05, i * 0.05));
         },
+        // CH.3 황금 두더지 (8비트 레트로 흙·돌 효과음)
+        digDirt() {
+          const j = 0.92 + Math.random() * 0.16;
+          playTone(150 * j, 68 * j, 0.08, 'triangle', 0.095, 0);
+          playNoise(0.07, 0.085, 0, 750 * j);
+        },
+        breakRock() {
+          const j = 0.9 + Math.random() * 0.2;
+          playTone(125 * j, 42 * j, 0.13, 'sawtooth', 0.095, 0);
+          playTone(320 * j, 90 * j, 0.055, 'square', 0.05, 0);
+          playNoise(0.11, 0.12, 0.01, 1400 * j);
+        },
+        digHold() {
+          const j = 0.9 + Math.random() * 0.2;
+          playTone(115 * j, 65 * j, 0.045, 'triangle', 0.048, 0);
+          playNoise(0.04, 0.042, 0, 620 * j);
+        },
+        gemPickup() {
+          const j = 0.96 + Math.random() * 0.08;
+          playTone(660 * j, 660 * j, 0.05, 'square', 0.055, 0);
+          playTone(990 * j, 1180 * j, 0.09, 'triangle', 0.065, 0.045);
+        },
+        diamondBoost() {
+          [587, 784, 988, 1318].forEach((f, i) => {
+            playTone(f, f * 1.03, 0.09, i % 2 === 0 ? 'square' : 'triangle', 0.055, i * 0.045);
+          });
+        },
+        // 공통
         hit() { playTone(180, 65, 0.2, 'sawtooth', 0.075); },
         levelUp() {
           playTone(523, 523, 0.07, 'square', 0.045, 0);
@@ -1177,7 +1345,7 @@
       };
 
       /* =========================
-         픽셀 스프라이트 (Null-Safe)
+         픽셀 스프라이트
          ========================= */
       function drawPixelSprite(targetCtx, grid, palette, x, y, scale = 2, flipX = false) {
         if (!targetCtx || !Array.isArray(grid) || !palette) return;
@@ -1199,6 +1367,7 @@
         }
       }
 
+      // CH.1 조개 수달
       const OTTER_PAL = {
         '.': null, 'O': '#2c1e16', 'M': '#7fe3c4', 'S': '#4ec3a1',
         'B': '#a67550', 'C': '#f5e6cc', 'P': '#e89ba8', 'E': '#2b1b17', 'W': '#ffffff'
@@ -1222,6 +1391,7 @@
         '..OBBBBBBO..', '...OO..OO...'
       ];
 
+      // CH.2 당근 토끼
       const BUNNY_PAL = {
         '.': null, 'O': '#382216', 'B': '#b98356', 'L': '#d4a373',
         'C': '#f8ecd4', 'P': '#f5a9b8', 'E': '#2b1b17', 'W': '#ffffff'
@@ -1245,6 +1415,32 @@
         '.OBCCCCCCBBO', '.OBBCCCCBBWO', '..OBBOOBBO..', '..OOO..OOO..'
       ];
 
+      // CH.3 황금 두더지 (회색 털 + 노란 안전모)
+      const MOLE_PAL = {
+        '.': null, 'O': '#0f172a', 'H': '#facc15', 'L': '#fef08a',
+        'K': '#ca8a04', 'D': '#334155', 'B': '#64748b', 'M': '#94a3b8',
+        'C': '#cbd5e1', 'P': '#f472b6', 'E': '#111827', 'W': '#f8fafc'
+      };
+      const MOLE_DIG_1 = [
+        '...OOOOOO...', '..OHHLLHHO..', '.OHHHHHHHHO.', 'OKKKKKKKKKKO',
+        '.ODDDDDDDDO.', 'ODDBBBBBBDDO', '.ODEDMMDEDO.', '..OBBPPBBO..',
+        'WOOBCCCCBOOW', 'W.OBBCCCBO..', '..OBBCCCBO..', '...ODDDDDO..',
+        '...OO...OO..'
+      ];
+      const MOLE_DIG_2 = [
+        '...OOOOOO...', '..OHHLLHHO..', '.OHHHHHHHHO.', 'OKKKKKKKKKKO',
+        '.ODDDDDDDDO.', 'ODDBBBBBBDDO', '.ODEDMMDEDO.', '..OBBPPBBO..',
+        '..OBCCCCBOW.', 'W.OBBCCCBOOW', '..OBBCCCBO..', '..ODDDDDO...',
+        '..OO...OO...'
+      ];
+      const MOLE_HURT = [
+        '...OOOOOO...', '..OHHLLHHO..', '.OHHHHHHHHO.', 'OKKKKKKKKKKO',
+        '.ODDDDDDDDO.', 'ODDBBBBBBDDO', '.OWEBMMWWEO.', '..OBBPPBBO..',
+        '..OBCCCCBO..', '..OBBCCCBO..', '..OBBCCCBO..', '...ODDDDDO..',
+        '...OO...OO..'
+      ];
+
+      // 아이템 & 장애물
       const SHELL_GRID = [
         '....OOOOO...', '..OOPPPPOOO.', '.OPPLPPLLPPO', 'OPPLPPLPPLPO',
         'OPPPPLPPPPPO', '.OPPPPPPPPO.', '..OOSOOOSOO.', '...OOOOOOO..'
@@ -1265,6 +1461,52 @@
         rotten: { '.': null, 'O': '#3b0714', 'G': '#4c1d3d', 'Y': '#581c42', 'L': '#ff1f4b' }
       };
 
+      const GEM_GRID = [
+        '....OOOO....', '...OCCCCO...', '..OCLLWCCO..', '.OCLCCCCCCO.',
+        '.OCCDDDDCCO.', '..OCDDDDCO..', '...OCDDCO...', '....OOOO....'
+      ];
+      const GEM_PAL = {
+        normal:  { '.': null, 'O': '#ffffff', 'C': '#fb923c', 'L': '#fed7aa', 'W': '#ffffff', 'D': '#ea580c' },
+        diamond: { '.': null, 'O': '#ffffff', 'C': '#38bdf8', 'L': '#bae6fd', 'W': '#ffffff', 'D': '#0284c7' }
+      };
+
+      // 갈색 단면 줄무늬가 들어간 육각형 황금 수정(Hexagonal Gold Crystal) 픽셀 스프라이트
+      const GOLD_ORE_GRID = [
+        '.....OOOO.....',
+        '...OOLLWGOO...',
+        '..OLLBYYBGGO..',
+        '.OLWBBYYBBGGO.',
+        '.OLLYYYYYYGGO.',
+        '.OBBBBBBBBBBO.',
+        '.OYYBYYYYBYYO.',
+        '.OGGBYYYYBGGO.',
+        '..OGGBYYBGGO..',
+        '...OOGGGGOO...',
+        '.....OOOO.....'
+      ];
+      const GOLD_ORE_PAL = {
+        '.': null,
+        'O': '#451a03', // 진한 갈색 외곽선
+        'B': '#92400e', // 육각형 각을 살려주는 갈색 줄무늬
+        'G': '#ca8a04', // 보석 단면 음영
+        'Y': '#eab308', // 황금 베이스
+        'L': '#fef08a', // 상단 모서리 광택
+        'W': '#ffffff'  // 흰색 반짝이
+      };
+
+      const MUD_BALL_GRID = [
+        '...OOOOOO...', '..OBBBBBBO..', '.OBDDBBBBBO.', 'OBDBBBLLBBBO',
+        'OBBBBBBBBDBO', 'OBBBDDBBBBBO', '.OBBBBBDDDO.', '..OBBBBBBO..',
+        '...OOOOOO...'
+      ];
+      const MUD_BALL_PAL = { '.': null, 'O': '#27120a', 'B': '#5c3317', 'D': '#3b1e0d', 'L': '#a16207' };
+
+      const LAVA_GRID = [
+        '...OOOOO...', '..OORRRRO..', '.ORYYYYYRO.', 'ORRYWWWYRO.',
+        'ORRRRRRRRO.', '.OORORORO..', '..O..O..O..', '...........'
+      ];
+      const LAVA_PAL = { '.': null, 'O': '#450a0a', 'R': '#dc2626', 'Y': '#facc15', 'W': '#fef9c3' };
+
       const STONE_GRID = [
         '...OOOOO...', '.OOGGGGGGO.', 'OGGLLLLGGDO', 'OGGLLGGGDDO',
         'OGGGGGGGDDO', 'OGGDDDDDDDO', '.OODDDDDOO.', '...OOOOO...'
@@ -1283,16 +1525,8 @@
       ];
       const URCHIN_PAL = { '.': null, 'O': '#ff1f4b', 'B': '#1f2937', 'M': '#ff2942' };
 
-      // 비밀 두더지 실루엣 (안전모 착용)
-      const MOLE_SILHOUETTE_PAL = { '.': null, 'S': '#090d16', 'H': '#facc15', 'E': '#fde047' };
-      const MOLE_SILHOUETTE = [
-        '....HHHHHH....', '...HHHHHHHH...', '..HHHHHHHHHH..', '.HHHHHHHHHHHH.',
-        '..SSSSSSSSSS..', '.SSSSSSSSSSSS.', '.SSSEESSSEESS.', '.SSSSSSSSSSSS.',
-        'SSSSSSSSSSSSSS', 'SSSSSSSSSSSSSS', '.SSSSSSSSSSSS.', '..SSS....SSS..'
-      ];
-
       /* =========================
-         구역 정의 (수달 6개 / 토끼 7개)
+         구역 정의 (수달 6개 / 토끼 7개 / 두더지 6개)
          ========================= */
       const OTTER_ZONES = [
         { id: 'z1', min: 1,  max: 16,  icon: '🏖️', name: '연안 표층',   top: '#38bdf8', bot: '#0284c7' },
@@ -1313,27 +1547,37 @@
         { id: 'r7', min: 193, max: 200, icon: '🚀', name: '외기권·우주 저 위', top: '#020617', bot: '#1e1b4b' }
       ];
 
+      const MOLE_ZONES = [
+        { id: 'm1', min: 200, max: 218, icon: '🌿', name: '지표 흙층',       top: '#78350f', bot: '#5c2b0e', border: '#2a1508', glow: 'rgba(255,255,255,0.1)' },
+        { id: 'm2', min: 219, max: 238, icon: '🪨', name: '나무뿌리·암반층', top: '#5c2b0e', bot: '#3b2416', border: '#231208', glow: 'rgba(255,255,255,0.08)' },
+        { id: 'm3', min: 239, max: 258, icon: '💎', name: '수정 지하 동굴',   top: '#1e293b', bot: '#0f4c5c', border: '#0f172a', glow: 'rgba(56,189,248,0.22)' },
+        { id: 'm4', min: 259, max: 278, icon: '🌋', name: '상부 맨틀',       top: '#b91c1c', bot: '#7f1d1d', border: '#450a0a', glow: 'rgba(248,113,113,0.32)' },
+        { id: 'm5', min: 279, max: 292, icon: '🔥', name: '용암 외핵',       top: '#dc2626', bot: '#991b1b', border: '#450a0a', glow: 'rgba(252,165,165,0.42)' },
+        { id: 'm6', min: 293, max: 300, icon: '✨', name: '황금 지구 핵',     top: '#ff1f1f', bot: '#b91c1c', border: '#660000', glow: 'rgba(255,200,100,0.5)' }
+      ];
+
       function getZone(ch, lv) {
-        const list = ch === 'otter' ? OTTER_ZONES : RABBIT_ZONES;
+        const list = ch === 'otter' ? OTTER_ZONES : (ch === 'rabbit' ? RABBIT_ZONES : MOLE_ZONES);
         return list.find(z => lv >= z.min && lv <= z.max) || list[list.length - 1];
       }
 
       /* =========================
          localStorage 저장
          ========================= */
-      const SAVE_KEY = 'otter_and_friends_save_v2';
+      const SAVE_KEY = 'otter_and_friends_save_v3';
       function loadSave() {
         try {
-          const raw = localStorage.getItem(SAVE_KEY);
-          if (!raw) return { bestLevel: 1, bestScore: 0, unlockedRabbit: false };
+          const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem('otter_and_friends_save_v2');
+          if (!raw) return { bestLevel: 1, bestScore: 0, unlockedRabbit: false, unlockedMole: false };
           const d = JSON.parse(raw);
           return {
-            bestLevel: Math.max(1, Math.min(200, Number(d.bestLevel) || 1)),
+            bestLevel: Math.max(1, Math.min(300, Number(d.bestLevel) || 1)),
             bestScore: Math.max(0, Number(d.bestScore) || 0),
-            unlockedRabbit: Boolean(d.unlockedRabbit)
+            unlockedRabbit: Boolean(d.unlockedRabbit),
+            unlockedMole: Boolean(d.unlockedMole)
           };
         } catch (e) {
-          return { bestLevel: 1, bestScore: 0, unlockedRabbit: false };
+          return { bestLevel: 1, bestScore: 0, unlockedRabbit: false, unlockedMole: false };
         }
       }
       const saveData = loadSave();
@@ -1344,8 +1588,8 @@
       /* =========================
          게임 상태
          ========================= */
-      let state = 'start'; // start | playing | transition | paused | gameover | ending
-      let chapter = 'otter'; // otter | rabbit
+      let state = 'start'; // start | playing | transition | transition_mole | paused | gameover | ending
+      let chapter = 'otter'; // otter | rabbit | mole
       let frameCount = 0;
 
       let level = 1;
@@ -1359,6 +1603,8 @@
       let hitInvuln = 0;
       let safeStartTimer = 0;
       let diveCooldown = 0;
+      let swimBubbleCooldown = 0;
+      let digSoundCooldown = 0;
       let prevActionPressed = false;
       let doubleJumpReady = true;
       let screenShake = 0;
@@ -1376,6 +1622,19 @@
       let obstacles = [];
       let particles = [];
       let popups = [];
+
+      // CH.3 황금 두더지 전용 10열 타일 지층 상태
+      const MOLE_TILE = 40;
+      const MOLE_COLS = W / MOLE_TILE;
+      let moleTileRows = new Map();
+      let moleFallingHazards = [];
+      let moleDepthRows = 0;
+      let moleNextRowIndex = 0;
+      let moleSafePathCol = 4;
+      let moleMoveCooldown = 0;
+      let moleDigCooldown = 0;
+      let moleHazardSpawnTimer = 85;
+
       let bgDots = [];
       for (let i = 0; i < 42; i++) {
         bgDots.push({ x: Math.random() * W, y: Math.random() * H, s: 1 + (i % 3), sp: 0.4 + Math.random() * 1.4 });
@@ -1394,6 +1653,7 @@
       function hideAllOverlays() {
         startOverlay.classList.add('hidden');
         transitionOverlay.classList.add('hidden');
+        transitionMoleOverlay.classList.add('hidden');
         pauseOverlay.classList.add('hidden');
         gameOverOverlay.classList.add('hidden');
         endingOverlay.classList.add('hidden');
@@ -1410,9 +1670,12 @@
         if (chapter === 'otter') {
           btnAction.className = 'touch-btn action-btn otter-mode';
           btnAction.textContent = '잠수 ↓';
-        } else {
+        } else if (chapter === 'rabbit') {
           btnAction.className = 'touch-btn action-btn rabbit-mode' + (pulseTimer > 0 ? ' pulse-alert' : '');
           btnAction.textContent = '점프 ↑';
+        } else {
+          btnAction.className = 'touch-btn action-btn mole-mode' + (pulseTimer > 0 ? ' pulse-alert' : '');
+          btnAction.textContent = '땅파기 ↓';
         }
       }
 
@@ -1423,7 +1686,7 @@
         }
         if (buffTimer > 0) {
           statusPill.className = 'status-pill invinc';
-          statusPill.textContent = '무적!';
+          statusPill.textContent = chapter === 'mole' ? '황금 드릴!' : '무적!';
         } else if (chapter === 'otter') {
           if (safeStartTimer > 0) {
             statusPill.className = 'status-pill safe';
@@ -1435,7 +1698,7 @@
             statusPill.className = 'status-pill buoy';
             statusPill.textContent = '부력 상승 ↑';
           }
-        } else {
+        } else if (chapter === 'rabbit') {
           if (doubleJumpReady) {
             statusPill.className = 'status-pill dj';
             statusPill.textContent = '2단 점프 ✓';
@@ -1443,24 +1706,37 @@
             statusPill.className = 'status-pill';
             statusPill.textContent = '착지 시 충전';
           }
+        } else {
+          if (keys.action) {
+            statusPill.className = 'status-pill dig';
+            statusPill.textContent = '굴착 중 ↓';
+          } else {
+            statusPill.className = 'status-pill safe';
+            statusPill.textContent = '땅파기 탐사';
+          }
         }
       }
 
       function updateHUD() {
         const z = getZone(chapter, level);
         const isRabbit = chapter === 'rabbit';
-        charPill.textContent = isRabbit ? '🐰 CH.2 당근 토끼' : '🦦 CH.1 조개 수달';
+        const isMole = chapter === 'mole';
+
+        charPill.textContent = isMole ? '🦡 CH.3 황금 두더지' : (isRabbit ? '🐰 CH.2 당근 토끼' : '🦦 CH.1 조개 수달');
         charPill.classList.toggle('rabbit', isRabbit);
+        charPill.classList.toggle('mole', isMole);
         zoneLabel.textContent = `${z.icon} ${z.name}`;
         zoneLabel.classList.toggle('rabbit', isRabbit);
+        zoneLabel.classList.toggle('mole', isMole);
         levelBarFill.classList.toggle('rabbit', isRabbit);
+        levelBarFill.classList.toggle('mole', isMole);
 
         levelText.textContent = String(level);
-        score = carryScore + Math.floor(progressPx / 10) + itemBonus;
+        score = carryScore + (isMole ? moleDepthRows * 10 : Math.floor(progressPx / 10)) + itemBonus;
         scoreText.textContent = String(score);
         bestLvText.textContent = String(saveData.bestLevel);
         heartsText.textContent = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, 3 - lives));
-        levelBarFill.style.width = `${Math.min(100, (level / 200) * 100)}%`;
+        levelBarFill.style.width = `${Math.min(100, (level / 300) * 100)}%`;
         updateStatusPill();
       }
 
@@ -1474,10 +1750,11 @@
         toastEl.classList.remove('show');
         startRecBar.textContent = `최고 기록: LV.${saveData.bestLevel} · ${saveData.bestScore}점`;
         continueBtn.classList.toggle('hidden', !saveData.unlockedRabbit);
+        continueMoleBtn.classList.toggle('hidden', !saveData.unlockedMole);
       }
 
       /* =========================
-         엔티티 스폰 & 챕터 시작
+         파티클 & 팝업
          ========================= */
       function spawnParticles(x, y, color, count = 8, speed = 2.5, shape = 'square') {
         for (let i = 0; i < count; i++) {
@@ -1500,6 +1777,9 @@
         popups.push({ x, y, text, color, life: 42 });
       }
 
+      /* =========================
+         CH.1 수달 / CH.2 토끼 스폰
+         ========================= */
       function spawnOtterRow(y) {
         const diff = (level - 1) / 99;
         const gapW = Math.max(92, 138 - diff * 36);
@@ -1540,6 +1820,177 @@
         }
       }
 
+      /* =========================
+         CH.3 황금 두더지 지층 생성 & 굴착 로직
+         ========================= */
+      function spawnMoleRow(rowIdx) {
+        if (moleTileRows.has(rowIdx)) return;
+        const row = new Array(MOLE_COLS).fill('dirt');
+
+        if (rowIdx <= 3) {
+          row.fill('empty');
+          moleTileRows.set(rowIdx, row);
+          return;
+        }
+        if (rowIdx === 4) {
+          row[4] = 'gold';
+          row[5] = 'gold';
+          moleSafePathCol = 4;
+          moleTileRows.set(rowIdx, row);
+          return;
+        }
+
+        const diff = Math.max(0, (level - 200) / 100);
+        const prevRow = moleTileRows.get(rowIdx - 1);
+
+        // 윗줄과 반드시 이어지는 우회 통로(최소 2칸 폭)를 확보해 길 막힘 방지
+        const shift = Math.floor(Math.random() * 5) - 2;
+        const nextSafeCol = Math.max(0, Math.min(MOLE_COLS - 2, moleSafePathCol + shift));
+        const protectedCols = new Set([moleSafePathCol, moleSafePathCol + 1, nextSafeCol, nextSafeCol + 1]);
+        const pathMin = Math.min(moleSafePathCol, nextSafeCol);
+        const pathMax = Math.max(moleSafePathCol + 1, nextSafeCol + 1);
+        for (let c = pathMin; c <= pathMax; c++) {
+          if (c >= 0 && c < MOLE_COLS) protectedCols.add(c);
+        }
+        moleSafePathCol = nextSafeCol;
+
+        // 레벨에 따라 못 깨는 돌덩이(bedrock) 크기와 개수 증가
+        const maxBlocked = Math.min(6, 2 + Math.floor(diff * 4));
+        const clusterCount = diff < 0.25 ? 1 : (diff < 0.6 ? 2 : 3);
+        const maxChunkWidth = diff < 0.2 ? 1 : (diff < 0.55 ? 2 : 3);
+
+        let blockedCount = 0;
+        if (prevRow && diff >= 0.25 && Math.random() < (0.28 + diff * 0.42)) {
+          for (let c = 0; c < MOLE_COLS && blockedCount < maxBlocked - 1; c++) {
+            if (!protectedCols.has(c) && prevRow[c] === 'bedrock' && Math.random() < 0.55) {
+              row[c] = 'bedrock';
+              blockedCount++;
+            }
+          }
+        }
+
+        for (let k = 0; k < clusterCount && blockedCount < maxBlocked; k++) {
+          const width = 1 + Math.floor(Math.random() * maxChunkWidth);
+          const startCol = Math.floor(Math.random() * Math.max(1, MOLE_COLS - width + 1));
+          for (let c = startCol; c < startCol + width && blockedCount < maxBlocked; c++) {
+            if (!protectedCols.has(c) && row[c] !== 'bedrock') {
+              row[c] = 'bedrock';
+              blockedCount++;
+            }
+          }
+        }
+
+        for (let c = 0; c < MOLE_COLS; c++) {
+          if (row[c] !== 'dirt') continue;
+          const rnd = Math.random();
+          if (rnd < 0.04) row[c] = 'diamond';
+          else if (rnd < 0.22) row[c] = 'gold';
+        }
+
+        moleTileRows.set(rowIdx, row);
+      }
+
+      function ensureMoleRows() {
+        const neededBottomRow = Math.ceil((cameraY + H) / MOLE_TILE) + 4;
+        while (moleNextRowIndex <= neededBottomRow) {
+          spawnMoleRow(moleNextRowIndex);
+          moleNextRowIndex++;
+        }
+        const pruneTop = Math.floor(cameraY / MOLE_TILE) - 6;
+        for (const r of moleTileRows.keys()) {
+          if (r < pruneTop) moleTileRows.delete(r);
+        }
+      }
+
+      function breakMoleTile(rowIdx, col) {
+        const row = moleTileRows.get(rowIdx);
+        if (!row) return false;
+        const type = row[col];
+        if (type === 'empty') return true;
+        if (type === 'bedrock') {
+          SFX.breakRock();
+          screenShake = 4;
+          spawnParticles(col * MOLE_TILE + MOLE_TILE / 2, rowIdx * MOLE_TILE + MOLE_TILE / 2, '#94a3b8', 6, 2.2);
+          spawnPopup(col * MOLE_TILE + MOLE_TILE / 2, rowIdx * MOLE_TILE + 8, '딱딱해!', '#cbd5e1');
+          return false;
+        }
+
+        row[col] = 'empty';
+        const cx = col * MOLE_TILE + MOLE_TILE / 2;
+        const cy = rowIdx * MOLE_TILE + MOLE_TILE / 2;
+
+        if (type === 'diamond') {
+          itemBonus += 50;
+          buffTimer = 180;
+          SFX.diamondBoost();
+          screenShake = 5;
+          spawnParticles(cx, cy, '#38bdf8', 16, 3.4);
+          spawnPopup(cx, cy - 6, '다이아 +50!', '#7dd3fc');
+        } else if (type === 'gold') {
+          itemBonus += 15;
+          SFX.gemPickup();
+          spawnParticles(cx, cy, '#facc15', 12, 2.8);
+          spawnPopup(cx, cy - 6, '황금 +15', '#fde047');
+        } else {
+          itemBonus += 2;
+          SFX.digDirt();
+          spawnParticles(cx, cy, '#b45309', 9, 2.4);
+        }
+        return true;
+      }
+
+      function tryMoleStep(dCol, dRow) {
+        const targetCol = Math.max(0, Math.min(MOLE_COLS - 1, player.col + dCol));
+        const targetRow = player.row + dRow;
+        if (targetCol === player.col && targetRow === player.row) return false;
+
+        if (dCol < 0) player.facing = -1;
+        else if (dCol > 0) player.facing = 1;
+
+        ensureMoleRows();
+        if (!breakMoleTile(targetRow, targetCol)) return false;
+
+        player.col = targetCol;
+        player.row = targetRow;
+        if (player.row - 3 > moleDepthRows) {
+          moleDepthRows = player.row - 3;
+          const nextLv = Math.min(300, 200 + Math.floor(moleDepthRows / 3));
+          if (nextLv > level) {
+            level = nextLv;
+            if (level >= 300) {
+              updateHUD();
+              triggerEnding();
+              return true;
+            }
+            const z = getZone('mole', level);
+            if (z.id !== prevZoneId) {
+              prevZoneId = z.id;
+              showToast(`LV.${level} 돌파!`, `${z.icon} ${z.name}`, 120);
+            }
+            SFX.levelUp();
+          }
+        }
+        return true;
+      }
+
+      function spawnFallingMud() {
+        const diff = Math.max(0, (level - 200) / 100);
+        const offset = Math.floor(Math.random() * 5) - 2;
+        const col = Math.max(0, Math.min(MOLE_COLS - 1, player.col + offset));
+        moleFallingHazards.push({
+          col,
+          x: col * MOLE_TILE + MOLE_TILE / 2,
+          y: cameraY - 24,
+          vy: 3.8 + diff * 2.8,
+          warnTimer: Math.max(36, 62 - Math.floor(diff * 20)),
+          type: level >= 259 && Math.random() < 0.45 ? 'lava' : 'mud',
+          hit: false
+        });
+      }
+
+      /* =========================
+         챕터 시작 / 전환 / 게임 오버 / 엔딩
+         ========================= */
       function startOtterChapter() {
         ensureAudio();
         chapter = 'otter';
@@ -1547,6 +1998,7 @@
         level = 1;
         prevZoneId = 'z1';
         progressPx = 0;
+        moleDepthRows = 0;
         carryScore = 0;
         itemBonus = 0;
         score = 0;
@@ -1555,6 +2007,7 @@
         hitInvuln = 0;
         safeStartTimer = 150;
         diveCooldown = 0;
+        swimBubbleCooldown = 0;
         prevActionPressed = false;
         pulseTimer = 0;
         cameraY = 0;
@@ -1592,6 +2045,7 @@
         level = 100;
         prevZoneId = 'r1';
         progressPx = 0;
+        moleDepthRows = 0;
         if (!keepCarry) carryScore = 0;
         itemBonus = 0;
         lives = 3;
@@ -1616,16 +2070,71 @@
         SFX.jump();
       }
 
+      function triggerTransitionToMole() {
+        state = 'transition_mole';
+        isNewRecord = score > saveData.bestScore || 200 > saveData.bestLevel;
+        saveData.unlockedMole = true;
+        saveData.bestLevel = Math.max(saveData.bestLevel, 200);
+        saveData.bestScore = Math.max(saveData.bestScore, score);
+        persistSave();
+        carryScore = score;
+        hideAllOverlays();
+        transitionMoleOverlay.classList.remove('hidden');
+        touchOverlay.classList.add('hidden');
+        statusPill.classList.add('hidden');
+        SFX.transition();
+      }
+
+      function startMoleChapter(keepCarry = true) {
+        ensureAudio();
+        chapter = 'mole';
+        state = 'playing';
+        level = 200;
+        prevZoneId = 'm1';
+        progressPx = 0;
+        moleDepthRows = 0;
+        if (!keepCarry) carryScore = 0;
+        itemBonus = 0;
+        lives = 3;
+        buffTimer = 0;
+        hitInvuln = 0;
+        safeStartTimer = 90;
+        moleDigCooldown = 0;
+        moleMoveCooldown = 0;
+        digSoundCooldown = 0;
+        moleHazardSpawnTimer = 85;
+        prevActionPressed = false;
+        pulseTimer = 180;
+        cameraY = 0;
+        moleNextRowIndex = 0;
+        moleSafePathCol = 4;
+        moleTileRows.clear();
+        moleFallingHazards = [];
+        clearWorld();
+
+        player = { col: 4, row: 3, x: 4 * MOLE_TILE, y: 3 * MOLE_TILE, w: 28, h: 30, vx: 0, vy: 0, facing: 1, expr: 'idle', exprTimer: 0 };
+        ensureMoleRows();
+
+        hideAllOverlays();
+        touchOverlay.classList.remove('hidden');
+        syncActionButton();
+        updateHUD();
+        showToast('CH.3 시작!', '↓ 땅파기로 지구 핵까지!', 140);
+        SFX.digDirt();
+      }
+
       function triggerGameOver() {
         state = 'gameover';
         isNewRecord = score > saveData.bestScore || level > saveData.bestLevel;
         saveData.bestLevel = Math.max(saveData.bestLevel, level);
         saveData.bestScore = Math.max(saveData.bestScore, score);
         persistSave();
-        overTitle.textContent = chapter === 'otter' ? '수압에 밀려났어요!' : '발을 헛디뎠어요!';
+        overTitle.textContent = chapter === 'otter'
+          ? '수압에 밀려났어요!'
+          : (chapter === 'rabbit' ? '발을 헛디뎠어요!' : '진흙에 철퍽 맞았어요!');
         overLevel.textContent = `LV.${level}`;
         overScore.textContent = `${score}점`;
-        retryBtn.classList.toggle('orange', chapter === 'rabbit');
+        retryBtn.className = 'btn-primary' + (chapter === 'rabbit' ? ' orange' : (chapter === 'mole' ? ' amber' : ''));
         hideAllOverlays();
         gameOverOverlay.classList.remove('hidden');
         touchOverlay.classList.add('hidden');
@@ -1635,10 +2144,10 @@
 
       function triggerEnding() {
         state = 'ending';
-        level = 200;
-        score += 2000;
-        isNewRecord = score > saveData.bestScore || 200 > saveData.bestLevel;
-        saveData.bestLevel = 200;
+        level = 300;
+        score += 3000;
+        isNewRecord = score > saveData.bestScore || 300 > saveData.bestLevel;
+        saveData.bestLevel = 300;
         saveData.bestScore = Math.max(saveData.bestScore, score);
         persistSave();
         endScoreText.textContent = `${score}점`;
@@ -1650,7 +2159,7 @@
       }
 
       /* =========================
-         점수 자랑하기 (720×960 픽셀 아트 PNG 생성 & 저장/공유)
+         점수 자랑하기 (720×960 3인 릴레이 인증 카드)
          ========================= */
       function drawRoundedRect(c, x, y, w, h, r) {
         c.beginPath();
@@ -1668,10 +2177,7 @@
 
       function getTodayFormatted() {
         const d = new Date();
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const dd = String(d.getDate()).padStart(2, '0');
-        return `${yyyy}.${mm}.${dd}`;
+        return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
       }
 
       function generateScoreCardCanvas(mode) {
@@ -1684,17 +2190,22 @@
         c.imageSmoothingEnabled = false;
 
         const isVictory = mode === 'ending';
-        const isTransition = mode === 'transition';
-        const isRabbit = !isVictory && !isTransition && chapter === 'rabbit';
-        const z = getZone(isVictory ? 'rabbit' : (isTransition ? 'otter' : chapter), isVictory ? 200 : (isTransition ? 100 : level));
+        const isTrans1 = mode === 'transition';
+        const isTrans2 = mode === 'transition_mole';
+        const showChapter = isVictory ? 'mole' : (isTrans1 ? 'otter' : (isTrans2 ? 'rabbit' : chapter));
+        const showLevel = isVictory ? 300 : (isTrans1 ? 100 : (isTrans2 ? 200 : level));
+        const z = getZone(showChapter, showLevel);
 
-        // 1. 테마별 배경 그라데이션
         const bg = c.createLinearGradient(0, 0, 0, ch);
         if (isVictory) {
-          bg.addColorStop(0, '#0b1026');
-          bg.addColorStop(0.5, '#1e1b4b');
-          bg.addColorStop(1, '#3b2400');
-        } else if (isRabbit) {
+          bg.addColorStop(0, '#0f172a');
+          bg.addColorStop(0.5, '#7f1d1d');
+          bg.addColorStop(1, '#a16207');
+        } else if (showChapter === 'mole') {
+          bg.addColorStop(0, '#042f2e');
+          bg.addColorStop(0.5, '#0f766e');
+          bg.addColorStop(1, '#1e293b');
+        } else if (showChapter === 'rabbit') {
           bg.addColorStop(0, '#0f172a');
           bg.addColorStop(0.45, '#ea580c');
           bg.addColorStop(1, '#fed7aa');
@@ -1706,28 +2217,25 @@
         c.fillStyle = bg;
         c.fillRect(0, 0, cw, ch);
 
-        // 배경 데코 (별 / 물방울)
         for (let i = 0; i < 42; i++) {
           const sx = (i * 173 + 47) % (cw - 60) + 30;
           const sy = (i * 227 + 61) % (ch - 80) + 40;
-          if (isVictory || isRabbit) {
-            c.fillStyle = i % 3 === 0 ? 'rgba(254, 240, 138, 0.85)' : 'rgba(255, 255, 255, 0.75)';
+          if (isVictory || showChapter !== 'otter') {
+            c.fillStyle = i % 3 === 0 ? 'rgba(254, 240, 138, 0.85)' : 'rgba(255, 255, 255, 0.72)';
             const sz = i % 4 === 0 ? 6 : 4;
             c.fillRect(sx, sy, sz, sz);
           } else {
             c.strokeStyle = 'rgba(186, 230, 253, 0.55)';
             c.fillStyle = 'rgba(186, 230, 253, 0.16)';
             c.lineWidth = 3;
-            const r = 6 + (i % 4) * 5;
             c.beginPath();
-            c.arc(sx, sy, r, 0, Math.PI * 2);
+            c.arc(sx, sy, 6 + (i % 4) * 5, 0, Math.PI * 2);
             c.fill();
             c.stroke();
           }
         }
 
-        // 외곽 픽셀 액자 테두리
-        c.strokeStyle = isVictory ? '#fde047' : (isRabbit ? '#fdba74' : '#5eead4');
+        c.strokeStyle = isVictory ? '#fde047' : (showChapter === 'rabbit' ? '#fdba74' : (showChapter === 'mole' ? '#facc15' : '#5eead4'));
         c.lineWidth = 10;
         drawRoundedRect(c, 24, 24, cw - 48, ch - 48, 28);
         c.stroke();
@@ -1737,12 +2245,11 @@
         drawRoundedRect(c, 36, 36, cw - 72, ch - 72, 22);
         c.stroke();
 
-        // 코너 도트 장식
-        const corners = [[48, 48], [cw - 60, 48], [48, ch - 60], [cw - 60, ch - 60]];
-        c.fillStyle = '#fde047';
-        corners.forEach(([cx, cy]) => c.fillRect(cx, cy, 12, 12));
+        [[48, 48], [cw - 60, 48], [48, ch - 60], [cw - 60, ch - 60]].forEach(([cx, cy]) => {
+          c.fillStyle = '#fde047';
+          c.fillRect(cx, cy, 12, 12);
+        });
 
-        // 2. 상단 헤더 배지
         c.fillStyle = '#fde047';
         drawRoundedRect(c, cw / 2 - 190, 56, 380, 50, 25);
         c.fill();
@@ -1758,21 +2265,24 @@
 
         c.fillStyle = '#f8fafc';
         c.font = '800 22px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-        c.fillText('LV.1~200 릴레이 어드벤처', cw / 2, 134);
+        c.fillText('LV.1~300 릴레이 어드벤처', cw / 2, 134);
 
-        // 3. 중앙 픽셀 캐릭터 쇼케이스
         c.fillStyle = 'rgba(255, 255, 255, 0.14)';
-        drawRoundedRect(c, 90, 165, cw - 180, 250, 28);
+        drawRoundedRect(c, 74, 165, cw - 148, 250, 28);
         c.fill();
         c.strokeStyle = 'rgba(255, 255, 255, 0.35)';
         c.lineWidth = 3;
         c.stroke();
 
         if (isVictory) {
-          drawPixelSprite(c, OTTER_HAPPY, OTTER_PAL, 175, 208, 12, false);
-          drawPixelSprite(c, BUNNY_HAPPY, BUNNY_PAL, 400, 194, 12, false);
-          drawPixelSprite(c, SHELL_GRID, SHELL_PAL.pearl, 326, 250, 5, false);
-        } else if (isRabbit) {
+          drawPixelSprite(c, OTTER_HAPPY, OTTER_PAL, 118, 214, 10, false);
+          drawPixelSprite(c, BUNNY_HAPPY, BUNNY_PAL, 300, 198, 10, false);
+          drawPixelSprite(c, MOLE_DIG_1, MOLE_PAL, 478, 218, 10, false);
+        } else if (showChapter === 'mole') {
+          drawPixelSprite(c, GOLD_ORE_GRID, GOLD_ORE_PAL, 130, 244, 6, false);
+          drawPixelSprite(c, MOLE_DIG_1, MOLE_PAL, 288, 212, 12, false);
+          drawPixelSprite(c, GEM_GRID, GEM_PAL.diamond, 500, 256, 6, false);
+        } else if (showChapter === 'rabbit') {
           drawPixelSprite(c, CARROT_GRID, CARROT_PAL.golden, 145, 238, 6, false);
           drawPixelSprite(c, BUNNY_HAPPY, BUNNY_PAL, 288, 192, 12, false);
           drawPixelSprite(c, CARROT_GRID, CARROT_PAL.normal, 495, 238, 6, false);
@@ -1782,7 +2292,6 @@
           drawPixelSprite(c, SHELL_GRID, SHELL_PAL.normal, 495, 256, 6, false);
         }
 
-        // NEW RECORD 스탬프
         if (isNewRecord) {
           c.save();
           c.translate(540, 198);
@@ -1799,9 +2308,8 @@
           c.restore();
         }
 
-        // 4. 결과 배너
-        const bannerText = isVictory ? 'LV.200 클리어!' : (isTransition ? 'CH.1 돌파!' : 'GAME OVER');
-        c.fillStyle = isVictory ? '#f59e0b' : (isTransition ? '#0d9488' : '#e11d48');
+        const bannerText = isVictory ? 'LV.300 완주!' : (isTrans1 ? 'CH.1 돌파!' : (isTrans2 ? 'CH.2 돌파!' : 'GAME OVER'));
+        c.fillStyle = isVictory ? '#f59e0b' : (isTrans1 ? '#0d9488' : (isTrans2 ? '#ea580c' : '#e11d48'));
         drawRoundedRect(c, cw / 2 - 205, 440, 410, 68, 18);
         c.fill();
         c.strokeStyle = '#ffffff';
@@ -1812,7 +2320,6 @@
         c.font = '900 36px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
         c.fillText(bannerText, cw / 2, 476);
 
-        // 5. 스탯 카드 박스
         c.fillStyle = 'rgba(15, 23, 42, 0.88)';
         drawRoundedRect(c, 74, 536, cw - 148, 306, 22);
         c.fill();
@@ -1821,7 +2328,7 @@
         c.stroke();
 
         const rows = [
-          { label: '달성 레벨', val: `LV.${isVictory ? 200 : (isTransition ? 100 : level)} / 200`, color: '#fde047' },
+          { label: '달성 레벨', val: `LV.${showLevel} / 300`, color: '#fde047' },
           { label: '최종 점수', val: `${formatScoreComma(score)}점`, color: '#ffffff' },
           { label: '최고 기록', val: `LV.${saveData.bestLevel} · ${formatScoreComma(saveData.bestScore)}점`, color: '#7dd3fc' },
           { label: '도달 구역', val: `${z.icon} ${z.name}`, color: '#fdba74' },
@@ -1850,7 +2357,6 @@
           }
         });
 
-        // 6. 하단 워터마크
         c.textAlign = 'center';
         c.fillStyle = 'rgba(255, 255, 255, 0.85)';
         c.font = '800 20px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
@@ -1880,9 +2386,7 @@
         shareToast.textContent = msg;
         shareToast.classList.add('show');
         if (shareToastTimeout) clearTimeout(shareToastTimeout);
-        shareToastTimeout = setTimeout(() => {
-          shareToast.classList.remove('show');
-        }, duration);
+        shareToastTimeout = setTimeout(() => shareToast.classList.remove('show'), duration);
       }
 
       function highlightCardForLongPress() {
@@ -1896,14 +2400,9 @@
       function canvasToBlobAsync(cardCanvas) {
         return new Promise((resolve) => {
           try {
-            if (cardCanvas.toBlob) {
-              cardCanvas.toBlob((blob) => resolve(blob || null), 'image/png');
-            } else {
-              resolve(null);
-            }
-          } catch (e) {
-            resolve(null);
-          }
+            if (cardCanvas.toBlob) cardCanvas.toBlob((blob) => resolve(blob || null), 'image/png');
+            else resolve(null);
+          } catch (e) { resolve(null); }
         });
       }
 
@@ -1921,27 +2420,20 @@
         const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
           (navigator.maxTouchPoints > 1 && window.innerWidth <= 900);
 
-        // 즉시 시각 피드백
         shareSaveBtn.classList.add('is-saving');
         setTimeout(() => shareSaveBtn.classList.remove('is-saving'), 180);
         showShareToast('이미지 준비 중...', 1800);
 
         const blob = await canvasToBlobAsync(cardCanvas);
         const shareText = mode === 'ending'
-          ? `수달과 친구들 LV.200 클리어! 최종 점수 ${formatScoreComma(score)}점!`
-          : `수달과 친구들 LV.${mode === 'transition' ? 100 : level} 도달! 점수 ${formatScoreComma(score)}점!`;
+          ? `수달과 친구들 LV.300 완주! 최종 점수 ${formatScoreComma(score)}점!`
+          : `수달과 친구들 LV.${mode === 'transition' ? 100 : (mode === 'transition_mole' ? 200 : level)} 도달! 점수 ${formatScoreComma(score)}점!`;
 
-        // 1. 모바일 네이티브 공유 시트 시도
         if (isMobile && navigator.share) {
           try {
             const pngFile = blob ? new File([blob], filename, { type: 'image/png' }) : null;
-            const canShareFiles = pngFile && navigator.canShare && navigator.canShare({ files: [pngFile] });
-            if (canShareFiles) {
-              await navigator.share({
-                files: [pngFile],
-                title: '수달과 친구들 기록 카드',
-                text: shareText
-              });
+            if (pngFile && navigator.canShare && navigator.canShare({ files: [pngFile] })) {
+              await navigator.share({ files: [pngFile], title: '수달과 친구들 기록 카드', text: shareText });
               showShareToast('공유 창이 열렸어요! 이미지 저장을 눌러주세요.', 3200);
               return;
             }
@@ -1950,35 +2442,24 @@
               showShareToast('공유가 취소되었어요.', 2200);
               return;
             }
-            // Non-AbortError(예: 앱 내 웹뷰 제한) 시 아래 폴백으로 진행
           }
         }
 
-        // 2. 폴백: PNG 다운로드 & 클립보드 복사 시도
         const downloaded = downloadCanvasPng(cardCanvas, filename);
         const copied = await tryCopyImageToClipboard(blob);
-
         if (isMobile) {
           highlightCardForLongPress();
-          if (copied) {
-            showShareToast('이미지를 클립보드에 복사했어요! 위 카드를 꾹 눌러 갤러리에 저장해 주세요. 📸', 3800);
-          } else {
-            showShareToast('앱 내 미리보기에서는 자동 저장이 제한될 수 있어요. 위 카드를 꾹 눌러 갤러리에 저장해 주세요! 📸', 3800);
-          }
+          showShareToast(copied
+            ? '이미지를 클립보드에 복사했어요! 위 카드를 꾹 눌러 갤러리에 저장해 주세요. 📸'
+            : '앱 내 미리보기에서는 자동 저장이 제한될 수 있어요. 위 카드를 꾹 눌러 갤러리에 저장해 주세요! 📸', 3800);
         } else {
-          if (downloaded) {
-            showShareToast('기록 카드(.png)를 저장했어요!', 2800);
-          } else if (copied) {
-            showShareToast('기록 카드 이미지를 클립보드에 복사했어요!', 2800);
-          } else {
-            showShareToast('위 카드를 마우스 우클릭하여 저장해 주세요!', 3000);
-          }
+          showShareToast(downloaded ? '기록 카드(.png)를 저장했어요!' : (copied ? '기록 카드 이미지를 클립보드에 복사했어요!' : '위 카드를 마우스 우클릭하여 저장해 주세요!'), 2800);
         }
       }
 
       function openShareModal(mode) {
         lastShareMode = mode;
-        const lvTag = mode === 'ending' ? 200 : (mode === 'transition' ? 100 : level);
+        const lvTag = mode === 'ending' ? 300 : (mode === 'transition' ? 100 : (mode === 'transition_mole' ? 200 : level));
         lastShareFilename = `otter_and_friends_LV${lvTag}_${score}.png`;
         lastShareCanvas = generateScoreCardCanvas(mode);
         sharePreviewImg.src = lastShareCanvas.toDataURL('image/png');
@@ -2006,6 +2487,7 @@
 
         if (safeStartTimer > 0) safeStartTimer--;
         if (diveCooldown > 0) diveCooldown--;
+        if (swimBubbleCooldown > 0) swimBubbleCooldown--;
 
         const justPressed = keys.action && !prevActionPressed;
         prevActionPressed = keys.action;
@@ -2017,8 +2499,13 @@
           if (justPressed && diveCooldown === 0) {
             player.vy = Math.max(player.vy, 5.2);
             diveCooldown = 14;
+            swimBubbleCooldown = 14;
             SFX.diveBurst();
             spawnParticles(player.x + 14, player.y + 4, '#bae6fd', 7, 2.2, 'bubble');
+          } else if (swimBubbleCooldown === 0) {
+            swimBubbleCooldown = 14;
+            SFX.swimBubble();
+            spawnParticles(player.x + 14, player.y + 6, '#bae6fd', 3, 1.4, 'bubble');
           }
           player.vy = Math.min(6.4 + diff * 1.2, player.vy + 0.36);
         } else {
@@ -2072,7 +2559,7 @@
               spawnParticles(it.x + 12, it.y + 10, '#fde047', 16, 3.2, 'bubble');
               spawnPopup(it.x + 12, it.y, '진주 +50!', '#fde047');
             } else {
-              itemBonus += 10; player.vy = Math.max(player.vy, 2.8); SFX.pickup();
+              itemBonus += 10; player.vy = Math.max(player.vy, 2.8); SFX.shellPickup();
               spawnParticles(it.x + 12, it.y + 10, '#67e8f9', 8, 2.4, 'bubble');
               spawnPopup(it.x + 12, it.y, '+10', '#67e8f9');
             }
@@ -2213,11 +2700,90 @@
         const nextLv = Math.min(200, 100 + Math.floor(progressPx / 100));
         if (nextLv > level) {
           level = nextLv;
-          if (level >= 200) { level = 200; updateHUD(); triggerEnding(); return; }
+          if (level >= 200) { level = 200; updateHUD(); triggerTransitionToMole(); return; }
           const z = getZone('rabbit', level);
           if (z.id !== prevZoneId) { prevZoneId = z.id; showToast(`LV.${level} 돌파!`, `${z.icon} ${z.name}`, 120); }
           SFX.levelUp();
         }
+      }
+
+      function updateMole() {
+        const diff = Math.max(0, (level - 200) / 100);
+        const stepDelay = buffTimer > 0 ? 5 : 9;
+
+        if (safeStartTimer > 0) safeStartTimer--;
+        if (digSoundCooldown > 0) digSoundCooldown--;
+        if (moleMoveCooldown > 0) moleMoveCooldown--;
+        if (moleDigCooldown > 0) moleDigCooldown--;
+
+        if (keys.action && moleDigCooldown === 0) {
+          if (tryMoleStep(0, 1)) {
+            if (state !== 'playing') return;
+            moleDigCooldown = stepDelay;
+            if (digSoundCooldown === 0) {
+              SFX.digHold();
+              digSoundCooldown = 12;
+            }
+          } else {
+            moleDigCooldown = 10;
+          }
+        } else if (keys.left && moleMoveCooldown === 0) {
+          tryMoleStep(-1, 0);
+          moleMoveCooldown = stepDelay + 1;
+        } else if (keys.right && moleMoveCooldown === 0) {
+          tryMoleStep(1, 0);
+          moleMoveCooldown = stepDelay + 1;
+        }
+
+        const targetX = player.col * MOLE_TILE;
+        const targetY = player.row * MOLE_TILE;
+        player.x += (targetX - player.x) * 0.38;
+        player.y += (targetY - player.y) * 0.38;
+
+        const desiredCam = Math.max(0, player.y - H * 0.38);
+        cameraY += (desiredCam - cameraY) * 0.16;
+        ensureMoleRows();
+
+        moleHazardSpawnTimer--;
+        if (moleHazardSpawnTimer <= 0) {
+          spawnFallingMud();
+          moleHazardSpawnTimer = Math.max(46, Math.floor(96 - diff * 36));
+        }
+
+        const pCx = player.x + MOLE_TILE / 2;
+        const pCy = player.y + MOLE_TILE / 2;
+        for (const h of moleFallingHazards) {
+          if (h.hit) continue;
+          if (h.warnTimer > 0) {
+            h.warnTimer--;
+            continue;
+          }
+          h.y += h.vy;
+
+          if (Math.abs(h.x - pCx) < 22 && Math.abs(h.y - pCy) < 24) {
+            h.hit = true;
+            if (buffTimer > 0 || safeStartTimer > 0) {
+              SFX.breakRock();
+              spawnParticles(h.x, h.y, '#fde047', 10, 2.8);
+              spawnPopup(h.x, h.y - 8, '튕김!', '#fde047');
+            } else if (hitInvuln === 0) {
+              lives--;
+              hitInvuln = 68;
+              screenShake = 10;
+              player.expr = 'hurt';
+              player.exprTimer = 34;
+              SFX.hit();
+              spawnParticles(pCx, pCy, h.type === 'lava' ? '#ef4444' : '#78350f', 12, 2.8);
+              spawnPopup(pCx, pCy - 14, h.type === 'lava' ? '앗 뜨거!' : '진흙 철퍽!', '#fca5a5');
+              if (lives <= 0) {
+                updateHUD();
+                triggerGameOver();
+                return;
+              }
+            }
+          }
+        }
+        moleFallingHazards = moleFallingHazards.filter(h => !h.hit && h.y < cameraY + H + 80);
       }
 
       function update() {
@@ -2239,11 +2805,14 @@
         if (player.exprTimer > 0) { player.exprTimer--; if (player.exprTimer === 0) player.expr = 'idle'; }
 
         if (chapter === 'otter') updateOtter();
-        else updateRabbit();
+        else if (chapter === 'rabbit') updateRabbit();
+        else updateMole();
+
+        if (state !== 'playing') return;
 
         for (const pt of particles) {
           pt.x += pt.vx; pt.y += pt.vy;
-          pt.vy += pt.shape === 'bubble' ? -0.04 : 0.06;
+          pt.vy += pt.shape === 'bubble' ? -0.04 : 0.08;
           pt.life--;
         }
         particles = particles.filter(pt => pt.life > 0);
@@ -2262,6 +2831,197 @@
         ctx.save();
         if (screenShake > 0) ctx.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
 
+        if (chapter === 'mole') {
+          const mGrad = ctx.createLinearGradient(0, 0, 0, H);
+          mGrad.addColorStop(0, '#450a0a');
+          mGrad.addColorStop(0.55, '#7f1d1d');
+          mGrad.addColorStop(1, '#dc2626');
+          ctx.fillStyle = mGrad;
+          ctx.fillRect(0, 0, W, H);
+
+          // 은은하게 타오르는 빨간 핵 불씨 입자
+          ctx.fillStyle = 'rgba(253, 224, 71, 0.24)';
+          for (const d of bgDots.slice(0, 18)) {
+            const dy = ((d.y - cameraY * 0.2 - frameCount * 0.45 * d.sp) % H + H) % H;
+            ctx.fillRect(Math.round(d.x), Math.round(dy), d.s + 1, d.s + 1);
+          }
+
+          const startRow = Math.floor(cameraY / MOLE_TILE) - 1;
+          const endRow = Math.ceil((cameraY + H) / MOLE_TILE) + 1;
+
+          // 가로·세로·대각선(8방향)으로 6개 이상 연결된 대형 암반(bedrock) 군집 탐색
+          const dangerBedrocks = new Set();
+          if (level < 293) {
+            const visited = new Set();
+            const scanStart = startRow - 6;
+            const scanEnd = endRow + 6;
+            const keyOf = (rr, cc) => `${rr},${cc}`;
+            const isBedrockAt = (rr, cc) => {
+              if (cc < 0 || cc >= MOLE_COLS) return false;
+              const rw = moleTileRows.get(rr);
+              return rw ? rw[cc] === 'bedrock' : false;
+            };
+
+            for (let rr = scanStart; rr <= scanEnd; rr++) {
+              for (let cc = 0; cc < MOLE_COLS; cc++) {
+                const startKey = keyOf(rr, cc);
+                if (visited.has(startKey) || !isBedrockAt(rr, cc)) continue;
+
+                const queue = [[rr, cc]];
+                const cluster = [];
+                visited.add(startKey);
+
+                while (queue.length > 0) {
+                  const [cr, cf] = queue.pop();
+                  cluster.push(keyOf(cr, cf));
+                  for (let dr = -1; dr <= 1; dr++) {
+                    for (let dc = -1; dc <= 1; dc++) {
+                      if (dr === 0 && dc === 0) continue;
+                      const nr = cr + dr;
+                      const nc = cf + dc;
+                      const nKey = keyOf(nr, nc);
+                      if (nr >= scanStart && nr <= scanEnd && !visited.has(nKey) && isBedrockAt(nr, nc)) {
+                        visited.add(nKey);
+                        queue.push([nr, nc]);
+                      }
+                    }
+                  }
+                }
+
+                if (cluster.length >= 6) {
+                  for (const k of cluster) dangerBedrocks.add(k);
+                }
+              }
+            }
+          }
+
+          for (let r = startRow; r <= endRow; r++) {
+            const row = moleTileRows.get(r);
+            if (!row) continue;
+            const sy = Math.round(r * MOLE_TILE - cameraY);
+            for (let c = 0; c < MOLE_COLS; c++) {
+              const t = row[c];
+              if (t === 'empty') continue;
+              const sx = c * MOLE_TILE;
+
+              if (t === 'bedrock') {
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(sx, sy, MOLE_TILE, MOLE_TILE);
+                ctx.fillStyle = '#334155';
+                ctx.fillRect(sx + 2, sy + 2, MOLE_TILE - 4, MOLE_TILE - 4);
+                ctx.fillStyle = '#475569';
+                ctx.fillRect(sx + 5, sy + 5, MOLE_TILE - 16, 8);
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(sx + 6, sy + MOLE_TILE - 12, MOLE_TILE - 12, 7);
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(sx + 3, sy + 3, MOLE_TILE - 6, MOLE_TILE - 6);
+
+                const upperRow = moleTileRows.get(r - 1);
+                if (level < 293 && dangerBedrocks.has(`${r},${c}`) && upperRow && upperRow[c] !== 'bedrock') {
+                  const warnBlink = Math.floor(frameCount / 14) % 2 === 0;
+                  const wx = sx + MOLE_TILE / 2;
+                  const wy = sy - 11;
+                  ctx.fillStyle = warnBlink ? 'rgba(220, 38, 38, 0.92)' : 'rgba(185, 28, 28, 0.72)';
+                  ctx.fillRect(wx - 17, wy - 8, 34, 15);
+                  ctx.strokeStyle = warnBlink ? '#fef08a' : '#fca5a5';
+                  ctx.lineWidth = 1.5;
+                  ctx.strokeRect(wx - 17, wy - 8, 34, 15);
+                  ctx.fillStyle = warnBlink ? '#fef08a' : '#ffffff';
+                  ctx.font = '900 10px sans-serif';
+                  ctx.textAlign = 'center';
+                  ctx.textBaseline = 'middle';
+                  ctx.fillText('위험', wx, wy);
+                  ctx.textBaseline = 'alphabetic';
+                }
+              } else {
+                const isHotZone = level >= 259;
+                ctx.fillStyle = z.border || '#2a1508';
+                ctx.fillRect(sx, sy, MOLE_TILE, MOLE_TILE);
+                ctx.fillStyle = z.top;
+                ctx.fillRect(sx + 1, sy + 1, MOLE_TILE - 2, MOLE_TILE - 2);
+                ctx.fillStyle = z.glow || 'rgba(255,255,255,0.1)';
+                ctx.fillRect(sx + 3, sy + 3, MOLE_TILE - 6, isHotZone ? 6 : 4);
+                if (isHotZone) {
+                  ctx.fillStyle = level >= 293 ? 'rgba(255, 230, 128, 0.35)' : 'rgba(255, 110, 80, 0.28)';
+                  ctx.fillRect(sx + 2, sy + MOLE_TILE - 6, MOLE_TILE - 4, 4);
+                }
+                ctx.fillStyle = isHotZone ? 'rgba(90,0,0,0.36)' : 'rgba(0,0,0,0.22)';
+                ctx.fillRect(sx + 6, sy + 16, 6, 5);
+                ctx.fillRect(sx + 24, sy + 26, 7, 5);
+
+                if (t === 'gold') {
+                  drawPixelSprite(ctx, GOLD_ORE_GRID, GOLD_ORE_PAL, sx + 6, sy + 9, 2, (r + c) % 2 === 1);
+                } else if (t === 'diamond') {
+                  drawPixelSprite(ctx, GEM_GRID, GEM_PAL.diamond, sx + 8, sy + 10, 2, false);
+                }
+              }
+            }
+          }
+
+          for (const h of moleFallingHazards) {
+            if (h.hit) continue;
+            const sx = Math.round(h.x);
+            if (h.warnTimer > 0) {
+              ctx.fillStyle = h.type === 'lava' ? 'rgba(239,68,68,0.22)' : 'rgba(180,83,9,0.26)';
+              ctx.fillRect(h.col * MOLE_TILE + 2, 0, MOLE_TILE - 4, H);
+              if (Math.floor(frameCount / 6) % 2 === 0) {
+                ctx.fillStyle = h.type === 'lava' ? '#ef4444' : '#facc15';
+                ctx.font = '900 20px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('!', sx, 28);
+              }
+            } else {
+              const sy = Math.round(h.y - cameraY);
+              if (sy < -40 || sy > H + 40) continue;
+              drawPixelSprite(
+                ctx,
+                h.type === 'lava' ? LAVA_GRID : MUD_BALL_GRID,
+                h.type === 'lava' ? LAVA_PAL : MUD_BALL_PAL,
+                sx - 12,
+                sy - 10,
+                2,
+                false
+              );
+            }
+          }
+
+          if (state === 'playing' || state === 'paused') {
+            const px = Math.round(player.x + 6);
+            const py = Math.round(player.y - cameraY + 5);
+            const blink = hitInvuln > 0 && Math.floor(hitInvuln / 5) % 2 === 0;
+            if (!blink) {
+              if (buffTimer > 0 || safeStartTimer > 0) {
+                ctx.strokeStyle = buffTimer > 0 ? '#fde047' : '#4ade80';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath(); ctx.arc(px + 14, py + 15, 21 + Math.sin(frameCount * 0.2) * 2, 0, Math.PI * 2); ctx.stroke();
+              }
+              const digRate = keys.action ? 5 : 10;
+              const digFrame = Math.floor(frameCount / digRate) % 2 === 0 ? MOLE_DIG_1 : MOLE_DIG_2;
+              const spr = player.expr === 'hurt' ? MOLE_HURT : digFrame;
+              drawPixelSprite(ctx, spr, MOLE_PAL, px, py, 2, player.facing < 0);
+            }
+          }
+
+          for (const pt of particles) {
+            ctx.fillStyle = pt.color;
+            ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+            ctx.fillRect(Math.round(pt.x), Math.round(pt.y - cameraY), pt.size, pt.size);
+          }
+          ctx.globalAlpha = 1;
+
+          ctx.font = 'bold 13px sans-serif';
+          ctx.textAlign = 'center';
+          for (const pop of popups) {
+            const py = Math.round(pop.y - cameraY);
+            ctx.fillStyle = '#0f172a'; ctx.fillText(pop.text, Math.round(pop.x) + 1, py + 1);
+            ctx.fillStyle = pop.color; ctx.fillText(pop.text, Math.round(pop.x), py);
+          }
+
+          ctx.restore();
+          return;
+        }
+
         const grad = ctx.createLinearGradient(0, 0, 0, H);
         grad.addColorStop(0, z.top);
         grad.addColorStop(1, z.bot);
@@ -2276,11 +3036,36 @@
           ctx.setLineDash([6, 6]);
           ctx.beginPath(); ctx.moveTo(0, 52); ctx.lineTo(W, 52); ctx.stroke();
           ctx.setLineDash([]);
-          ctx.fillStyle = 'rgba(224,242,254,0.35)';
-          for (const d of bgDots.slice(0, 20)) {
-            ctx.fillRect(Math.round(d.x), Math.round((d.y - frameCount * d.sp + H * 100) % H), d.s + 1, d.s + 1);
+
+          // 뽀글뽀글 위로 떠오르는 물방울 배경
+          for (let i = 0; i < 18; i++) {
+            const d = bgDots[i];
+            const r = 3 + (i % 4) * 2.5;
+            const bx = Math.round(d.x + Math.sin(frameCount * 0.04 + i) * 6);
+            const by = Math.round((d.y - frameCount * (0.65 + d.sp * 0.5) + H * 200) % H);
+            ctx.fillStyle = 'rgba(186, 230, 253, 0.16)';
+            ctx.strokeStyle = 'rgba(224, 242, 254, 0.48)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(bx, by, r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+            ctx.fillRect(bx - Math.round(r * 0.35), by - Math.round(r * 0.45), 2, 2);
           }
         } else {
+          // 하늘을 살짝 지나가는 뭉게구름 배경
+          const cloudAlpha = (z.id === 'r5' || z.id === 'r6' || z.id === 'r7') ? 0.14 : 0.42;
+          ctx.fillStyle = `rgba(255, 255, 255, ${cloudAlpha})`;
+          for (let i = 0; i < 5; i++) {
+            const cw = 64 + (i % 3) * 22;
+            const ch = 18 + (i % 2) * 6;
+            const cx = ((i * 110 + frameCount * (0.28 + (i % 3) * 0.12)) % (W + cw + 40)) - cw - 20;
+            const cy = 64 + i * 112;
+            ctx.fillRect(Math.round(cx), cy, cw, ch);
+            ctx.fillRect(Math.round(cx + 12), cy - 8, cw - 24, 10);
+          }
+
           if (z.id === 'r5' || z.id === 'r6' || z.id === 'r7') {
             ctx.fillStyle = 'rgba(255,255,255,0.85)';
             for (const d of bgDots) ctx.fillRect(Math.round(d.x), Math.round((d.y + frameCount * 0.25 * d.sp) % H), d.s, d.s);
@@ -2297,7 +3082,6 @@
           }
         }
 
-        // 발판
         for (const p of platforms) {
           if (p.broken) continue;
           const py = Math.round(isOtter ? p.y : p.y - cameraY);
@@ -2331,7 +3115,6 @@
           }
         }
 
-        // 아이템
         for (const it of items) {
           if (it.collected) continue;
           const iy = Math.round((isOtter ? it.y : it.y - cameraY) + Math.sin(frameCount * 0.1 + it.phase) * 2.5);
@@ -2346,7 +3129,6 @@
           else drawPixelSprite(ctx, CARROT_GRID, CARROT_PAL[it.type] || CARROT_PAL.normal, ix, iy, 2, false);
         }
 
-        // 장애물
         for (const ob of obstacles) {
           if (ob.hit) continue;
           const ox = Math.round(ob.x + Math.sin(frameCount * 0.25 + ob.x) * 1.4);
@@ -2369,7 +3151,6 @@
           }
         }
 
-        // 플레이어
         if (state === 'playing' || state === 'paused') {
           const px = Math.round(player.x);
           const py = Math.round(isOtter ? player.y : player.y - cameraY);
@@ -2391,7 +3172,6 @@
           }
         }
 
-        // 파티클 & 팝업
         for (const pt of particles) {
           const pty = Math.round(isOtter ? pt.y : pt.y - cameraY);
           ctx.fillStyle = pt.color;
@@ -2414,14 +3194,46 @@
 
       function renderPreviews() {
         const bob = Math.sin(frameCount * 0.08) * 3;
+        const moleSpr = Math.floor(frameCount / 12) % 2 === 0 ? MOLE_DIG_1 : MOLE_DIG_2;
         if (state === 'start') {
           startOtterCtx.imageSmoothingEnabled = false;
           startOtterCtx.clearRect(0, 0, 56, 56);
+          // 수달 미리보기: 뽀글뽀글 물방울 배경
+          for (let i = 0; i < 6; i++) {
+            const bx = 8 + (i * 9) % 42;
+            const by = ((56 - ((frameCount * (0.4 + (i % 3) * 0.2) + i * 11) % 60)) + 56) % 56;
+            startOtterCtx.fillStyle = 'rgba(224, 242, 254, 0.35)';
+            startOtterCtx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+            startOtterCtx.lineWidth = 1;
+            startOtterCtx.beginPath();
+            startOtterCtx.arc(bx, by, 2 + (i % 3), 0, Math.PI * 2);
+            startOtterCtx.fill();
+            startOtterCtx.stroke();
+          }
           drawPixelSprite(startOtterCtx, OTTER_DIVE, OTTER_PAL, 10, 8 - bob, 3, false);
 
           startRabbitCtx.imageSmoothingEnabled = false;
           startRabbitCtx.clearRect(0, 0, 56, 56);
+          // 토끼 미리보기: 살짝 지나가는 구름 배경
+          startRabbitCtx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+          const c1x = ((frameCount * 0.35) % 80) - 24;
+          const c2x = ((frameCount * 0.22 + 36) % 80) - 24;
+          startRabbitCtx.fillRect(Math.round(c1x), 10, 20, 6);
+          startRabbitCtx.fillRect(Math.round(c1x + 4), 7, 12, 4);
+          startRabbitCtx.fillRect(Math.round(c2x), 36, 18, 5);
+          startRabbitCtx.fillRect(Math.round(c2x + 3), 33, 10, 3);
           drawPixelSprite(startRabbitCtx, BUNNY_IDLE, BUNNY_PAL, 10, 6 + bob, 3, false);
+
+          startMoleCtx.imageSmoothingEnabled = false;
+          startMoleCtx.clearRect(0, 0, 56, 56);
+          // 두더지 미리보기: 빨간 핵 불씨 배경
+          startMoleCtx.fillStyle = 'rgba(253, 224, 71, 0.55)';
+          for (let i = 0; i < 6; i++) {
+            const ex = 6 + (i * 11) % 44;
+            const ey = ((56 - ((frameCount * (0.5 + (i % 2) * 0.3) + i * 13) % 60)) + 56) % 56;
+            startMoleCtx.fillRect(Math.round(ex), Math.round(ey), 2, 2);
+          }
+          drawPixelSprite(startMoleCtx, moleSpr, MOLE_PAL, 10, 10 + bob, 3, false);
         } else if (state === 'transition') {
           revOtterCtx.imageSmoothingEnabled = false;
           revOtterCtx.clearRect(0, 0, 72, 76);
@@ -2434,10 +3246,30 @@
           revRabbitCtx.imageSmoothingEnabled = false;
           revRabbitCtx.clearRect(0, 0, 72, 76);
           drawPixelSprite(revRabbitCtx, BUNNY_HAPPY, BUNNY_PAL, 18, 12 - Math.abs(bob), 3, false);
+        } else if (state === 'transition_mole') {
+          rev2RabbitCtx.imageSmoothingEnabled = false;
+          rev2RabbitCtx.clearRect(0, 0, 72, 76);
+          drawPixelSprite(rev2RabbitCtx, BUNNY_HAPPY, BUNNY_PAL, 18, 12 - Math.abs(bob), 3, false);
+
+          rev2GemCtx.imageSmoothingEnabled = false;
+          rev2GemCtx.clearRect(0, 0, 28, 28);
+          drawPixelSprite(rev2GemCtx, GOLD_ORE_GRID, GOLD_ORE_PAL, 0, 3, 2, false);
+
+          rev2MoleCtx.imageSmoothingEnabled = false;
+          rev2MoleCtx.clearRect(0, 0, 72, 76);
+          drawPixelSprite(rev2MoleCtx, moleSpr, MOLE_PAL, 18, 16 + bob, 3, false);
         } else if (state === 'ending') {
-          mysteryMoleCtx.imageSmoothingEnabled = false;
-          mysteryMoleCtx.clearRect(0, 0, 90, 90);
-          drawPixelSprite(mysteryMoleCtx, MOLE_SILHOUETTE, MOLE_SILHOUETTE_PAL, 10, 14 + bob, 5, false);
+          endOtterCtx.imageSmoothingEnabled = false;
+          endOtterCtx.clearRect(0, 0, 64, 64);
+          drawPixelSprite(endOtterCtx, OTTER_HAPPY, OTTER_PAL, 14, 12 - Math.abs(bob), 3, false);
+
+          endRabbitCtx.imageSmoothingEnabled = false;
+          endRabbitCtx.clearRect(0, 0, 64, 64);
+          drawPixelSprite(endRabbitCtx, BUNNY_HAPPY, BUNNY_PAL, 14, 10 - Math.abs(bob), 3, false);
+
+          endMoleCtx.imageSmoothingEnabled = false;
+          endMoleCtx.clearRect(0, 0, 64, 64);
+          drawPixelSprite(endMoleCtx, moleSpr, MOLE_PAL, 14, 14 - Math.abs(bob), 3, false);
         }
       }
 
@@ -2449,7 +3281,7 @@
       }
 
       /* =========================
-         입력 및 안전한 버튼 바인딩
+         입력 및 버튼 바인딩
          ========================= */
       window.addEventListener('keydown', (e) => {
         if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) e.preventDefault();
@@ -2487,29 +3319,27 @@
           fn(e);
         };
         el.addEventListener('click', run);
-        el.addEventListener('touchend', (e) => {
-          if (e.cancelable) e.preventDefault();
-          run(e);
-        }, { passive: false });
+        el.addEventListener('touchend', (e) => { if (e.cancelable) e.preventDefault(); run(e); }, { passive: false });
       }
 
-      bindButton(touchToggleBtn, () => {
-        SFX.click();
-        document.body.classList.toggle('force-touch');
-      });
+      function retryCurrentChapter() {
+        if (chapter === 'otter') startOtterChapter();
+        else if (chapter === 'rabbit') startRabbitChapter(false);
+        else startMoleChapter(false);
+      }
+
+      bindButton(touchToggleBtn, () => { SFX.click(); document.body.classList.toggle('force-touch'); });
       bindButton(pauseBtn, () => {
         SFX.click();
         if (state === 'playing') { state = 'paused'; pauseOverlay.classList.remove('hidden'); }
         else if (state === 'paused') { state = 'playing'; pauseOverlay.classList.add('hidden'); }
       });
       bindButton(homeBtn, () => { SFX.click(); openStartScreen(); });
-      bindButton(muteBtn, () => {
-        isMuted = !isMuted;
-        muteBtn.textContent = isMuted ? '🔇' : '🔊';
-      });
+      bindButton(muteBtn, () => { isMuted = !isMuted; muteBtn.textContent = isMuted ? '🔇' : '🔊'; });
 
       bindButton(startBtn, () => { SFX.click(); startOtterChapter(); });
       bindButton(continueBtn, () => { if (saveData.unlockedRabbit) { SFX.click(); startRabbitChapter(false); } });
+      bindButton(continueMoleBtn, () => { if (saveData.unlockedMole) { SFX.click(); startMoleChapter(false); } });
       bindButton(toggleGuideBtn, () => {
         SFX.click();
         const hidden = inlineGuideBox.classList.toggle('hidden');
@@ -2517,15 +3347,17 @@
       });
 
       bindButton(startRabbitBtn, () => { SFX.click(); startRabbitChapter(true); });
+      bindButton(startMoleBtn, () => { SFX.click(); startMoleChapter(true); });
       bindButton(resumeBtn, () => { SFX.click(); state = 'playing'; pauseOverlay.classList.add('hidden'); });
-      bindButton(pauseRetryBtn, () => { SFX.click(); if (chapter === 'otter') startOtterChapter(); else startRabbitChapter(false); });
+      bindButton(pauseRetryBtn, () => { SFX.click(); retryCurrentChapter(); });
       bindButton(pauseHomeBtn, () => { SFX.click(); openStartScreen(); });
-      bindButton(retryBtn, () => { SFX.click(); if (chapter === 'otter') startOtterChapter(); else startRabbitChapter(false); });
+      bindButton(retryBtn, () => { SFX.click(); retryCurrentChapter(); });
       bindButton(overHomeBtn, () => { SFX.click(); openStartScreen(); });
       bindButton(endRestartAllBtn, () => { SFX.click(); startOtterChapter(); });
-      bindButton(endRestartRabbitBtn, () => { SFX.click(); startRabbitChapter(false); });
+      bindButton(endRestartMoleBtn, () => { SFX.click(); startMoleChapter(false); });
 
       bindButton(transShareBtn, () => { SFX.click(); openShareModal('transition'); });
+      bindButton(trans2ShareBtn, () => { SFX.click(); openShareModal('transition_mole'); });
       bindButton(overShareBtn, () => { SFX.click(); openShareModal('gameover'); });
       bindButton(endShareBtn, () => { SFX.click(); openShareModal('ending'); });
       bindButton(shareSaveBtn, () => {
