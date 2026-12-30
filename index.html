@@ -4,12 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>수달과 친구들 (LV.1~300)</title>
-  <script data-goatcounter="https://schae1565.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://schae1565.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <style>
-    /* =========================
-       기본 리셋 & 안전 폰트
-       ========================= */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -42,9 +38,6 @@
       overflow: hidden;
     }
 
-    /* =========================
-       상단 HUD 바
-       ========================= */
     .hud-bar {
       flex-shrink: 0;
       z-index: 20;
@@ -110,6 +103,7 @@
     .status-pill.dj { background: #ea580c; color: #ffedd5; }
     .status-pill.dig { background: #ca8a04; color: #fef9c3; }
     .status-pill.invinc { background: #eab308; color: #422006; }
+    .status-pill.heat { background: #dc2626; color: #fef2f2; }
     .status-pill.hidden { display: none; }
 
     .hud-actions {
@@ -197,9 +191,6 @@
       background: linear-gradient(90deg, #64748b, #facc15);
     }
 
-    /* =========================
-       캔버스 스테이지
-       ========================= */
     .canvas-stage {
       flex: 1;
       position: relative;
@@ -258,9 +249,6 @@
       margin-top: 2px;
     }
 
-    /* =========================
-       반투명 모바일 터치 오버레이
-       ========================= */
     .touch-overlay {
       position: absolute;
       inset: 0;
@@ -383,9 +371,6 @@
       animation: btnPulse 0.55s ease-in-out infinite;
     }
 
-    /* =========================
-       오버레이 모달
-       ========================= */
     .overlay {
       position: fixed;
       inset: 0;
@@ -581,7 +566,6 @@
       gap: 8px;
     }
 
-    /* 조작 반전 전환 화면 */
     .reversal-row {
       display: grid;
       grid-template-columns: 1fr 34px 1fr;
@@ -736,7 +720,6 @@
     .stat-label { font-size: 11px; font-weight: 700; opacity: 0.85; }
     .stat-value { font-size: 17px; font-weight: 900; margin-top: 2px; }
 
-    /* 점수 자랑하기 버튼 & 공유 모달 */
     .btn-share {
       width: 100%;
       padding: 11px 12px;
@@ -862,7 +845,6 @@
 </head>
 <body>
   <div id="app">
-    <!-- 상단 HUD -->
     <header class="hud-bar">
       <div class="hud-row">
         <div class="hud-left">
@@ -892,7 +874,6 @@
       </div>
     </header>
 
-    <!-- 중앙 캔버스 -->
     <main class="canvas-stage">
       <canvas id="gameCanvas" width="400" height="620"></canvas>
 
@@ -901,7 +882,6 @@
         <div class="toast-sub" id="toastSub"></div>
       </div>
 
-      <!-- 캔버스 위 반투명 터치 컨트롤 -->
       <div class="touch-overlay hidden" id="touchOverlay">
         <div class="touch-dpad">
           <button class="touch-btn dir-btn" id="btnLeft" type="button" aria-label="왼쪽">◀</button>
@@ -957,7 +937,7 @@
       <div class="guide-inline hidden" id="inlineGuideBox">
         <b>• 조개 수달 (LV.1~100)</b>: 가만히 두면 부력으로 위로 떠요. <b>↓ / S / Space</b> 또는 <b>잠수 ↓</b> 버튼으로 급잠수하세요!<br>
         <b>• 당근 토끼 (LV.100~200)</b>: <b>↑ / W / Space</b> 또는 <b>점프 ↑</b> 버튼을 길게 눌러 멀리 뛰고, 공중에서 한 번 더 눌러 <b>2단 점프</b>하세요!<br>
-        <b>• 황금 두더지 (LV.200~300)</b>: <b>← / → / ↓</b>로 꽉 막힌 지층을 부수며 황금 원석을 캐세요! 떨어지는 <b>굳은 진흙</b>과 <b>돌덩이 사이 함정</b>을 피하세요!
+        <b>• 황금 두더지 (LV.200~300)</b>: <b>← / → / ↓</b>로 꽉 막힌 지층을 부수며 황금 원석을 캐세요! 한 곳에 5초 머물면 <b>마그마 열기</b>로 뜨거워지니 떨어지는 <b>굳은 진흙</b>과 <b>돌덩이 사이 함정</b>을 피하세요!
       </div>
     </div>
   </div>
@@ -1074,7 +1054,7 @@
         <canvas id="endRabbitCanvas" width="64" height="64"></canvas>
         <canvas id="endMoleCanvas" width="64" height="64"></canvas>
       </div>
-      <p class="panel-sub">사건은 아직 끝나지 않았다.<br>깊은 밤, 네온사인 아래 골목에 남겨진<br><b>작은 발자국과 날카로운 그림자…</b><br>진주 씨앗의 다음 행방을 쫓는<br><b>어둠 속의 추격자</b>가 움직이기 시작한다.</p>
+      <p class="panel-sub">모험은 아직 끝나지 않았다.<br>깊은 밤, 도시의 네온사인 아래 골목에 남겨진<br><b>작은 발자국과 날카로운 그림자…</b><br>진주 씨앗의 다음 행방을 쫓는<br><b>어둠 속의 추격자</b>가 움직이기 시작한다.</p>
 
       <div class="stats-grid">
         <div class="stat-card">
@@ -1122,7 +1102,6 @@
       const W = 400;
       const H = 620;
 
-      // HUD Elements
       const charPill = document.getElementById('charPill');
       const statusPill = document.getElementById('statusPill');
       const levelText = document.getElementById('levelText');
@@ -1146,7 +1125,6 @@
       const homeBtn = document.getElementById('homeBtn');
       const muteBtn = document.getElementById('muteBtn');
 
-      // Overlays
       const startOverlay = document.getElementById('startOverlay');
       const transitionOverlay = document.getElementById('transitionOverlay');
       const transitionMoleOverlay = document.getElementById('transitionMoleOverlay');
@@ -1154,7 +1132,6 @@
       const gameOverOverlay = document.getElementById('gameOverOverlay');
       const endingOverlay = document.getElementById('endingOverlay');
 
-      // Overlay Controls
       const startRecBar = document.getElementById('startRecBar');
       const startBtn = document.getElementById('startBtn');
       const continueBtn = document.getElementById('continueBtn');
@@ -1187,7 +1164,6 @@
       const shareSaveBtn = document.getElementById('shareSaveBtn');
       const shareCloseBtn = document.getElementById('shareCloseBtn');
 
-      // Preview Canvases
       const startOtterCtx = document.getElementById('startOtterCanvas').getContext('2d');
       const startRabbitCtx = document.getElementById('startRabbitCanvas').getContext('2d');
       const startMoleCtx = document.getElementById('startMoleCanvas').getContext('2d');
@@ -1201,9 +1177,6 @@
       const endRabbitCtx = document.getElementById('endRabbitCanvas').getContext('2d');
       const endMoleCtx = document.getElementById('endMoleCanvas').getContext('2d');
 
-      /* =========================
-         Web Audio API 8-bit 효과음 (수달 물방울 / 토끼 점프 / 두더지 흙·돌)
-         ========================= */
       let audioCtx = null;
       let isMuted = false;
 
@@ -1269,7 +1242,6 @@
 
       const SFX = {
         click() { playTone(520, 640, 0.05, 'square', 0.045); },
-        // CH.1 조개 수달 (확정된 8비트 물방울 효과음)
         diveBurst() {
           const j = 0.92 + Math.random() * 0.16;
           playTone(190 * j, 520 * j, 0.14, 'triangle', 0.095, 0);
@@ -1287,7 +1259,6 @@
           playTone(540 * j, 980 * j, 0.1, 'square', 0.045, 0.045);
         },
         bubblePop() { playTone(480, 780, 0.07, 'sine', 0.075); },
-        // CH.2 당근 토끼
         jump() { playTone(260, 540, 0.11, 'square', 0.05); },
         doubleJump() { playTone(380, 760, 0.12, 'triangle', 0.065); },
         spring() { playTone(320, 820, 0.16, 'triangle', 0.075); },
@@ -1298,7 +1269,6 @@
         boost() {
           [523, 659, 784, 1046].forEach((n, i) => playTone(n, n, 0.08, 'square', 0.05, i * 0.05));
         },
-        // CH.3 황금 두더지 (8비트 레트로 흙·돌 효과음)
         digDirt() {
           const j = 0.92 + Math.random() * 0.16;
           playTone(150 * j, 68 * j, 0.08, 'triangle', 0.095, 0);
@@ -1315,6 +1285,9 @@
           playTone(115 * j, 65 * j, 0.045, 'triangle', 0.048, 0);
           playNoise(0.04, 0.042, 0, 620 * j);
         },
+        heatTick() {
+          playTone(440, 520, 0.05, 'sawtooth', 0.04, 0);
+        },
         gemPickup() {
           const j = 0.96 + Math.random() * 0.08;
           playTone(660 * j, 660 * j, 0.05, 'square', 0.055, 0);
@@ -1325,7 +1298,6 @@
             playTone(f, f * 1.03, 0.09, i % 2 === 0 ? 'square' : 'triangle', 0.055, i * 0.045);
           });
         },
-        // 공통
         hit() { playTone(180, 65, 0.2, 'sawtooth', 0.075); },
         levelUp() {
           playTone(523, 523, 0.07, 'square', 0.045, 0);
@@ -1344,9 +1316,6 @@
         }
       };
 
-      /* =========================
-         픽셀 스프라이트
-         ========================= */
       function drawPixelSprite(targetCtx, grid, palette, x, y, scale = 2, flipX = false) {
         if (!targetCtx || !Array.isArray(grid) || !palette) return;
         const rows = grid.length;
@@ -1367,7 +1336,6 @@
         }
       }
 
-      // CH.1 조개 수달
       const OTTER_PAL = {
         '.': null, 'O': '#2c1e16', 'M': '#7fe3c4', 'S': '#4ec3a1',
         'B': '#a67550', 'C': '#f5e6cc', 'P': '#e89ba8', 'E': '#2b1b17', 'W': '#ffffff'
@@ -1391,7 +1359,6 @@
         '..OBBBBBBO..', '...OO..OO...'
       ];
 
-      // CH.2 당근 토끼
       const BUNNY_PAL = {
         '.': null, 'O': '#382216', 'B': '#b98356', 'L': '#d4a373',
         'C': '#f8ecd4', 'P': '#f5a9b8', 'E': '#2b1b17', 'W': '#ffffff'
@@ -1415,7 +1382,6 @@
         '.OBCCCCCCBBO', '.OBBCCCCBBWO', '..OBBOOBBO..', '..OOO..OOO..'
       ];
 
-      // CH.3 황금 두더지 (회색 털 + 노란 안전모)
       const MOLE_PAL = {
         '.': null, 'O': '#0f172a', 'H': '#facc15', 'L': '#fef08a',
         'K': '#ca8a04', 'D': '#334155', 'B': '#64748b', 'M': '#94a3b8',
@@ -1440,7 +1406,6 @@
         '...OO...OO..'
       ];
 
-      // 아이템 & 장애물
       const SHELL_GRID = [
         '....OOOOO...', '..OOPPPPOOO.', '.OPPLPPLLPPO', 'OPPLPPLPPLPO',
         'OPPPPLPPPPPO', '.OPPPPPPPPO.', '..OOSOOOSOO.', '...OOOOOOO..'
@@ -1470,7 +1435,6 @@
         diamond: { '.': null, 'O': '#ffffff', 'C': '#38bdf8', 'L': '#bae6fd', 'W': '#ffffff', 'D': '#0284c7' }
       };
 
-      // 갈색 단면 줄무늬가 들어간 육각형 황금 수정(Hexagonal Gold Crystal) 픽셀 스프라이트
       const GOLD_ORE_GRID = [
         '.....OOOO.....',
         '...OOLLWGOO...',
@@ -1486,12 +1450,12 @@
       ];
       const GOLD_ORE_PAL = {
         '.': null,
-        'O': '#451a03', // 진한 갈색 외곽선
-        'B': '#92400e', // 육각형 각을 살려주는 갈색 줄무늬
-        'G': '#ca8a04', // 보석 단면 음영
-        'Y': '#eab308', // 황금 베이스
-        'L': '#fef08a', // 상단 모서리 광택
-        'W': '#ffffff'  // 흰색 반짝이
+        'O': '#451a03',
+        'B': '#92400e',
+        'G': '#ca8a04',
+        'Y': '#eab308',
+        'L': '#fef08a',
+        'W': '#ffffff'
       };
 
       const MUD_BALL_GRID = [
@@ -1525,9 +1489,6 @@
       ];
       const URCHIN_PAL = { '.': null, 'O': '#ff1f4b', 'B': '#1f2937', 'M': '#ff2942' };
 
-      /* =========================
-         구역 정의 (수달 6개 / 토끼 7개 / 두더지 6개)
-         ========================= */
       const OTTER_ZONES = [
         { id: 'z1', min: 1,  max: 16,  icon: '🏖️', name: '연안 표층',   top: '#38bdf8', bot: '#0284c7' },
         { id: 'z2', min: 17, max: 34,  icon: '🪸', name: '광합성 해역', top: '#0284c7', bot: '#0369a1' },
@@ -1561,9 +1522,6 @@
         return list.find(z => lv >= z.min && lv <= z.max) || list[list.length - 1];
       }
 
-      /* =========================
-         localStorage 저장
-         ========================= */
       const SAVE_KEY = 'otter_and_friends_save_v3';
       function loadSave() {
         try {
@@ -1585,11 +1543,8 @@
         try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (e) {}
       }
 
-      /* =========================
-         게임 상태
-         ========================= */
-      let state = 'start'; // start | playing | transition | transition_mole | paused | gameover | ending
-      let chapter = 'otter'; // otter | rabbit | mole
+      let state = 'start';
+      let chapter = 'otter';
       let frameCount = 0;
 
       let level = 1;
@@ -1623,9 +1578,9 @@
       let particles = [];
       let popups = [];
 
-      // CH.3 황금 두더지 전용 10열 타일 지층 상태
       const MOLE_TILE = 40;
       const MOLE_COLS = W / MOLE_TILE;
+      const MOLE_HEAT_LIMIT_FRAMES = 300; // 5.0초 (60fps 기준)
       let moleTileRows = new Map();
       let moleFallingHazards = [];
       let moleDepthRows = 0;
@@ -1634,6 +1589,9 @@
       let moleMoveCooldown = 0;
       let moleDigCooldown = 0;
       let moleHazardSpawnTimer = 85;
+      let moleHeatTimer = 0;
+      let moleLastTileKey = '';
+      let moleHeatRedAlpha = 0;
 
       let bgDots = [];
       for (let i = 0; i < 42; i++) {
@@ -1682,6 +1640,12 @@
       function updateStatusPill() {
         if (state !== 'playing') {
           statusPill.classList.add('hidden');
+          return;
+        }
+        if (chapter === 'mole' && moleHeatTimer >= 30 && buffTimer === 0 && safeStartTimer === 0) {
+          const remainSec = Math.max(1, Math.ceil((MOLE_HEAT_LIMIT_FRAMES - moleHeatTimer) / 60));
+          statusPill.className = 'status-pill heat';
+          statusPill.textContent = `과열 ${remainSec}!`;
           return;
         }
         if (buffTimer > 0) {
@@ -1742,6 +1706,8 @@
 
       function openStartScreen() {
         state = 'start';
+        moleHeatTimer = 0;
+        moleHeatRedAlpha = 0;
         clearWorld();
         hideAllOverlays();
         startOverlay.classList.remove('hidden');
@@ -1753,9 +1719,6 @@
         continueMoleBtn.classList.toggle('hidden', !saveData.unlockedMole);
       }
 
-      /* =========================
-         파티클 & 팝업
-         ========================= */
       function spawnParticles(x, y, color, count = 8, speed = 2.5, shape = 'square') {
         for (let i = 0; i < count; i++) {
           const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
@@ -1777,9 +1740,6 @@
         popups.push({ x, y, text, color, life: 42 });
       }
 
-      /* =========================
-         CH.1 수달 / CH.2 토끼 스폰
-         ========================= */
       function spawnOtterRow(y) {
         const diff = (level - 1) / 99;
         const gapW = Math.max(92, 138 - diff * 36);
@@ -1816,13 +1776,10 @@
           items.push({ x: x + w / 2 - 12, y: y - 30, w: 24, h: 24, type: Math.random() < 0.17 ? 'golden' : 'normal', phase: Math.random() * Math.PI * 2, collected: false });
         }
         if (level >= 104 && Math.random() < 0.12 + diff * 0.22) {
-          obstacles.push({ x: 20 + Math.random() * (W - 44), y: y - 90, w: 22, h: 22, type: Math.random() < 0.5 ? 'rotten' : 'stone', vy: 0.7 + diff * 1.7, hit: false });
+          obstacles.push({ x: 20 + Math.random() * (W - 44), y: y - 90, w: 22, h: 22, type: 'rotten', vy: 0.7 + diff * 1.7, hit: false });
         }
       }
 
-      /* =========================
-         CH.3 황금 두더지 지층 생성 & 굴착 로직
-         ========================= */
       function spawnMoleRow(rowIdx) {
         if (moleTileRows.has(rowIdx)) return;
         const row = new Array(MOLE_COLS).fill('dirt');
@@ -1843,7 +1800,6 @@
         const diff = Math.max(0, (level - 200) / 100);
         const prevRow = moleTileRows.get(rowIdx - 1);
 
-        // 윗줄과 반드시 이어지는 우회 통로(최소 2칸 폭)를 확보해 길 막힘 방지
         const shift = Math.floor(Math.random() * 5) - 2;
         const nextSafeCol = Math.max(0, Math.min(MOLE_COLS - 2, moleSafePathCol + shift));
         const protectedCols = new Set([moleSafePathCol, moleSafePathCol + 1, nextSafeCol, nextSafeCol + 1]);
@@ -1854,7 +1810,6 @@
         }
         moleSafePathCol = nextSafeCol;
 
-        // 레벨에 따라 못 깨는 돌덩이(bedrock) 크기와 개수 증가
         const maxBlocked = Math.min(6, 2 + Math.floor(diff * 4));
         const clusterCount = diff < 0.25 ? 1 : (diff < 0.6 ? 2 : 3);
         const maxChunkWidth = diff < 0.2 ? 1 : (diff < 0.55 ? 2 : 3);
@@ -1922,6 +1877,8 @@
         if (type === 'diamond') {
           itemBonus += 50;
           buffTimer = 180;
+          moleHeatTimer = 0;
+          moleHeatRedAlpha = 0;
           SFX.diamondBoost();
           screenShake = 5;
           spawnParticles(cx, cy, '#38bdf8', 16, 3.4);
@@ -1952,6 +1909,9 @@
 
         player.col = targetCol;
         player.row = targetRow;
+        moleHeatTimer = Math.max(0, moleHeatTimer - 45);
+        moleHeatRedAlpha = (moleHeatTimer / MOLE_HEAT_LIMIT_FRAMES) * 0.68;
+
         if (player.row - 3 > moleDepthRows) {
           moleDepthRows = player.row - 3;
           const nextLv = Math.min(300, 200 + Math.floor(moleDepthRows / 3));
@@ -1988,9 +1948,6 @@
         });
       }
 
-      /* =========================
-         챕터 시작 / 전환 / 게임 오버 / 엔딩
-         ========================= */
       function startOtterChapter() {
         ensureAudio();
         chapter = 'otter';
@@ -1999,6 +1956,8 @@
         prevZoneId = 'z1';
         progressPx = 0;
         moleDepthRows = 0;
+        moleHeatTimer = 0;
+        moleHeatRedAlpha = 0;
         carryScore = 0;
         itemBonus = 0;
         score = 0;
@@ -2046,6 +2005,8 @@
         prevZoneId = 'r1';
         progressPx = 0;
         moleDepthRows = 0;
+        moleHeatTimer = 0;
+        moleHeatRedAlpha = 0;
         if (!keepCarry) carryScore = 0;
         itemBonus = 0;
         lives = 3;
@@ -2103,6 +2064,9 @@
         moleMoveCooldown = 0;
         digSoundCooldown = 0;
         moleHazardSpawnTimer = 85;
+        moleHeatTimer = 0;
+        moleLastTileKey = '4,3';
+        moleHeatRedAlpha = 0;
         prevActionPressed = false;
         pulseTimer = 180;
         cameraY = 0;
@@ -2119,19 +2083,23 @@
         touchOverlay.classList.remove('hidden');
         syncActionButton();
         updateHUD();
-        showToast('CH.3 시작!', '↓ 땅파기로 지구 핵까지!', 140);
+        showToast('CH.3 시작!', '↓ 땅파기! 한 곳에 5초 머물면 마그마 열기!', 150);
         SFX.digDirt();
       }
 
-      function triggerGameOver() {
+      function triggerGameOver(customTitle = null) {
         state = 'gameover';
+        moleHeatTimer = 0;
+        moleHeatRedAlpha = 0;
         isNewRecord = score > saveData.bestScore || level > saveData.bestLevel;
         saveData.bestLevel = Math.max(saveData.bestLevel, level);
         saveData.bestScore = Math.max(saveData.bestScore, score);
         persistSave();
-        overTitle.textContent = chapter === 'otter'
-          ? '수압에 밀려났어요!'
-          : (chapter === 'rabbit' ? '발을 헛디뎠어요!' : '진흙에 철퍽 맞았어요!');
+        overTitle.textContent = customTitle || (
+          chapter === 'otter'
+            ? '수압에 밀려났어요!'
+            : (chapter === 'rabbit' ? '발을 헛디뎠어요!' : '진흙에 철퍽 맞았어요!')
+        );
         overLevel.textContent = `LV.${level}`;
         overScore.textContent = `${score}점`;
         retryBtn.className = 'btn-primary' + (chapter === 'rabbit' ? ' orange' : (chapter === 'mole' ? ' amber' : ''));
@@ -2144,6 +2112,8 @@
 
       function triggerEnding() {
         state = 'ending';
+        moleHeatTimer = 0;
+        moleHeatRedAlpha = 0;
         level = 300;
         score += 3000;
         isNewRecord = score > saveData.bestScore || 300 > saveData.bestLevel;
@@ -2158,9 +2128,6 @@
         SFX.victory();
       }
 
-      /* =========================
-         점수 자랑하기 (720×960 3인 릴레이 인증 카드)
-         ========================= */
       function drawRoundedRect(c, x, y, w, h, r) {
         c.beginPath();
         c.moveTo(x + r, y);
@@ -2181,13 +2148,17 @@
       }
 
       function generateScoreCardCanvas(mode) {
-        const cw = 720;
-        const ch = 960;
+        const cw = 1080;
+        const ch = 1350;
         const card = document.createElement('canvas');
         card.width = cw;
         card.height = ch;
         const c = card.getContext('2d');
         c.imageSmoothingEnabled = false;
+        const lw = 720;
+        const lh = 900;
+        c.save();
+        c.scale(1.5, 1.5);
 
         const isVictory = mode === 'ending';
         const isTrans1 = mode === 'transition';
@@ -2360,8 +2331,9 @@
         c.textAlign = 'center';
         c.fillStyle = 'rgba(255, 255, 255, 0.85)';
         c.font = '800 20px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-        c.fillText('수달과 친구들 · 기록 인증 카드', cw / 2, 888);
+        c.fillText('수달과 친구들 · 기록 인증 카드', lw / 2, 830);
 
+        c.restore();
         return card;
       }
 
@@ -2473,9 +2445,6 @@
         shareModal.classList.remove('hidden');
       }
 
-      /* =========================
-         물리 업데이트
-         ========================= */
       function updateOtter() {
         const diff = (level - 1) / 99;
         const moveSpd = 3.6 + diff * 1.8;
@@ -2521,7 +2490,7 @@
 
         if (player.y < 52) {
           if (safeStartTimer > 0 || buffTimer > 0) { player.y = 52; player.vy = 1.6; }
-          else { updateHUD(); triggerGameOver(); return; }
+          else { updateHUD(); triggerGameOver('수압에 밀려났어요!'); return; }
         }
 
         for (const p of platforms) p.y -= scroll;
@@ -2579,7 +2548,7 @@
               player.expr = 'hurt'; player.exprTimer = 34; player.vy = -2.2;
               SFX.hit(); spawnParticles(player.x + 14, player.y + 14, '#ff2942', 10, 2.6, 'bubble');
               spawnPopup(player.x + 14, player.y - 6, '찌릿!', '#ff9a9a');
-              if (lives <= 0) { updateHUD(); triggerGameOver(); return; }
+              if (lives <= 0) { updateHUD(); triggerGameOver(chapter === 'otter' ? '찌릿! 독에 닿았어요!' : (chapter === 'rabbit' ? '식중독에 걸렸어요!' : '진흙에 철퍽 맞았어요!')); return; }
             }
           }
         }
@@ -2689,7 +2658,7 @@
               player.expr = 'hurt'; player.exprTimer = 34; player.vy = Math.max(player.vy, 2.2);
               SFX.hit(); spawnParticles(player.x + 14, player.y + 14, '#ff2942', 10, 2.6);
               spawnPopup(player.x + 14, player.y - 6, '아야!', '#ff9a9a');
-              if (lives <= 0) { updateHUD(); triggerGameOver(); return; }
+              if (lives <= 0) { updateHUD(); triggerGameOver(chapter === 'otter' ? '찌릿! 독에 닿았어요!' : (chapter === 'rabbit' ? '식중독에 걸렸어요!' : '진흙에 철퍽 맞았어요!')); return; }
             }
           }
         }
@@ -2744,6 +2713,28 @@
         cameraY += (desiredCam - cameraY) * 0.16;
         ensureMoleRows();
 
+        const currentTileKey = `${player.col},${player.row}`;
+        if (currentTileKey !== moleLastTileKey) {
+          moleLastTileKey = currentTileKey;
+          moleHeatTimer = Math.max(0, moleHeatTimer - 30);
+        } else if (buffTimer > 0 || safeStartTimer > 0) {
+          moleHeatTimer = Math.max(0, moleHeatTimer - 4);
+        } else {
+          moleHeatTimer++;
+          if (moleHeatTimer >= 60 && moleHeatTimer % 60 === 0) {
+            SFX.heatTick();
+          }
+          if (moleHeatTimer >= MOLE_HEAT_LIMIT_FRAMES) {
+            moleHeatTimer = 0;
+            moleHeatRedAlpha = 0;
+            screenShake = 14;
+            updateHUD();
+            triggerGameOver('마그마가 너무 뜨거워요!');
+            return;
+          }
+        }
+        moleHeatRedAlpha = Math.min(0.68, (moleHeatTimer / MOLE_HEAT_LIMIT_FRAMES) * 0.68);
+
         moleHazardSpawnTimer--;
         if (moleHazardSpawnTimer <= 0) {
           spawnFallingMud();
@@ -2777,7 +2768,7 @@
               spawnPopup(pCx, pCy - 14, h.type === 'lava' ? '앗 뜨거!' : '진흙 철퍽!', '#fca5a5');
               if (lives <= 0) {
                 updateHUD();
-                triggerGameOver();
+                triggerGameOver('진흙에 철퍽 맞았어요!');
                 return;
               }
             }
@@ -2822,9 +2813,6 @@
         updateHUD();
       }
 
-      /* =========================
-         렌더링
-         ========================= */
       function renderGame() {
         const isOtter = chapter === 'otter';
         const z = getZone(chapter, level);
@@ -2839,7 +2827,6 @@
           ctx.fillStyle = mGrad;
           ctx.fillRect(0, 0, W, H);
 
-          // 은은하게 타오르는 빨간 핵 불씨 입자
           ctx.fillStyle = 'rgba(253, 224, 71, 0.24)';
           for (const d of bgDots.slice(0, 18)) {
             const dy = ((d.y - cameraY * 0.2 - frameCount * 0.45 * d.sp) % H + H) % H;
@@ -2849,7 +2836,6 @@
           const startRow = Math.floor(cameraY / MOLE_TILE) - 1;
           const endRow = Math.ceil((cameraY + H) / MOLE_TILE) + 1;
 
-          // 가로·세로·대각선(8방향)으로 6개 이상 연결된 대형 암반(bedrock) 군집 탐색
           const dangerBedrocks = new Set();
           if (level < 293) {
             const visited = new Set();
@@ -2959,6 +2945,11 @@
             }
           }
 
+          if (moleHeatRedAlpha > 0.01) {
+            ctx.fillStyle = `rgba(220, 38, 38, ${moleHeatRedAlpha.toFixed(3)})`;
+            ctx.fillRect(0, 0, W, H);
+          }
+
           for (const h of moleFallingHazards) {
             if (h.hit) continue;
             const sx = Math.round(h.x);
@@ -2987,7 +2978,19 @@
           }
 
           if (state === 'playing' || state === 'paused') {
-            const px = Math.round(player.x + 6);
+            const tileSx = player.col * MOLE_TILE;
+            const tileSy = Math.round(player.row * MOLE_TILE - cameraY);
+            if (moleHeatTimer >= 15) {
+              const pulse = 0.5 + 0.5 * Math.sin(frameCount * 0.35);
+              ctx.fillStyle = `rgba(239, 68, 68, ${(0.22 + pulse * 0.35).toFixed(2)})`;
+              ctx.fillRect(tileSx + 1, tileSy + 1, MOLE_TILE - 2, MOLE_TILE - 2);
+              ctx.strokeStyle = '#fef08a';
+              ctx.lineWidth = 2.5;
+              ctx.strokeRect(tileSx + 2, tileSy + 2, MOLE_TILE - 4, MOLE_TILE - 4);
+            }
+
+            const heatJitterX = moleHeatTimer >= 60 ? (Math.random() - 0.5) * 4 : 0;
+            const px = Math.round(player.x + 6 + heatJitterX);
             const py = Math.round(player.y - cameraY + 5);
             const blink = hitInvuln > 0 && Math.floor(hitInvuln / 5) % 2 === 0;
             if (!blink) {
@@ -2998,8 +3001,24 @@
               }
               const digRate = keys.action ? 5 : 10;
               const digFrame = Math.floor(frameCount / digRate) % 2 === 0 ? MOLE_DIG_1 : MOLE_DIG_2;
-              const spr = player.expr === 'hurt' ? MOLE_HURT : digFrame;
+              const spr = (player.expr === 'hurt' || moleHeatTimer >= 120) ? MOLE_HURT : digFrame;
               drawPixelSprite(ctx, spr, MOLE_PAL, px, py, 2, player.facing < 0);
+            }
+
+            if (moleHeatTimer >= 15) {
+              const remainSec = Math.max(1, Math.ceil((MOLE_HEAT_LIMIT_FRAMES - moleHeatTimer) / 60));
+              const stage = 5 - remainSec; // 0..4
+              const fontSize = 18 + stage * 8;
+              ctx.save();
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.font = `900 ${fontSize}px sans-serif`;
+              ctx.lineWidth = 4;
+              ctx.strokeStyle = '#0f172a';
+              ctx.strokeText(`${remainSec}`, tileSx + MOLE_TILE / 2, tileSy - 16 - stage * 4);
+              ctx.fillStyle = remainSec <= 2 ? '#fca5a5' : '#fef08a';
+              ctx.fillText(`${remainSec}`, tileSx + MOLE_TILE / 2, tileSy - 16 - stage * 4);
+              ctx.restore();
             }
           }
 
@@ -3037,7 +3056,6 @@
           ctx.beginPath(); ctx.moveTo(0, 52); ctx.lineTo(W, 52); ctx.stroke();
           ctx.setLineDash([]);
 
-          // 뽀글뽀글 위로 떠오르는 물방울 배경
           for (let i = 0; i < 18; i++) {
             const d = bgDots[i];
             const r = 3 + (i % 4) * 2.5;
@@ -3054,7 +3072,6 @@
             ctx.fillRect(bx - Math.round(r * 0.35), by - Math.round(r * 0.45), 2, 2);
           }
         } else {
-          // 하늘을 살짝 지나가는 뭉게구름 배경
           const cloudAlpha = (z.id === 'r5' || z.id === 'r6' || z.id === 'r7') ? 0.14 : 0.42;
           ctx.fillStyle = `rgba(255, 255, 255, ${cloudAlpha})`;
           for (let i = 0; i < 5; i++) {
@@ -3198,7 +3215,6 @@
         if (state === 'start') {
           startOtterCtx.imageSmoothingEnabled = false;
           startOtterCtx.clearRect(0, 0, 56, 56);
-          // 수달 미리보기: 뽀글뽀글 물방울 배경
           for (let i = 0; i < 6; i++) {
             const bx = 8 + (i * 9) % 42;
             const by = ((56 - ((frameCount * (0.4 + (i % 3) * 0.2) + i * 11) % 60)) + 56) % 56;
@@ -3214,7 +3230,6 @@
 
           startRabbitCtx.imageSmoothingEnabled = false;
           startRabbitCtx.clearRect(0, 0, 56, 56);
-          // 토끼 미리보기: 살짝 지나가는 구름 배경
           startRabbitCtx.fillStyle = 'rgba(255, 255, 255, 0.72)';
           const c1x = ((frameCount * 0.35) % 80) - 24;
           const c2x = ((frameCount * 0.22 + 36) % 80) - 24;
@@ -3226,7 +3241,6 @@
 
           startMoleCtx.imageSmoothingEnabled = false;
           startMoleCtx.clearRect(0, 0, 56, 56);
-          // 두더지 미리보기: 빨간 핵 불씨 배경
           startMoleCtx.fillStyle = 'rgba(253, 224, 71, 0.55)';
           for (let i = 0; i < 6; i++) {
             const ex = 6 + (i * 11) % 44;
@@ -3280,9 +3294,6 @@
         requestAnimationFrame(loop);
       }
 
-      /* =========================
-         입력 및 버튼 바인딩
-         ========================= */
       window.addEventListener('keydown', (e) => {
         if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) e.preventDefault();
         if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
